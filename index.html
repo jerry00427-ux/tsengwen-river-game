@@ -3,24 +3,13 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>曾文溪防線守衛戰｜整合版（4組5角色・JSON題庫・舊版手感）</title>
+<title>曾文溪防線守衛戰｜整合版（搶答選組・押注結算・雙軌低音）</title>
 <style>
   :root {
-    --sky-top: #cbeafe;
-    --sky-bot: #eef9f2;
-    --ink: #1e293b;
-    --ink-soft: #475569;
-    --paper: #fffdf7;
-    --cream: #fdf6e7;
-    --river: #2e8bc0;
-    --river-deep: #145da0;
-    --leaf: #388e5c;
-    --leaf-soft: #d7f0df;
-    --sun: #f6c453;
-    --sun-deep: #c98a18;
-    --coral: #e56b6f;
-    --coral-deep: #b93842;
-    --shadow: 0 6px 0 rgba(20, 93, 160, 0.12);
+    --sky-top: #cbeafe; --sky-bot: #eef9f2; --ink: #1e293b; --ink-soft: #475569;
+    --paper: #fffdf7; --cream: #fdf6e7; --river: #2e8bc0; --river-deep: #145da0;
+    --leaf: #388e5c; --leaf-soft: #d7f0df; --sun: #f6c453; --coral: #e56b6f;
+    --coral-deep: #b93842; --shadow: 0 6px 0 rgba(20, 93, 160, 0.12);
   }
   * { box-sizing: border-box; font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif; }
   body {
@@ -34,7 +23,7 @@
     display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
   }
   .brand { font-size: 20px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
-  .brand-sub { font-size: 12px; opacity: .9; }
+  .brand-sub { font-size: 12px; opacity: .92; }
   .top-btns { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
   .pill-btn, select, input[type="number"] {
     background: var(--paper); color: var(--ink); border: 2px solid #145da0;
@@ -49,54 +38,53 @@
   .water-fill { height: 100%; width: 50%; background: linear-gradient(90deg, #e56b6f, #f6c453, #388e5c); transition: width .3s ease; }
 
   main { max-width: 1320px; width: 100%; margin: 0 auto; padding: 12px 18px 28px; display: flex; flex-direction: column; gap: 12px; }
-  .panel {
-    background: var(--paper); border: 3px solid #93c5fd; border-radius: 18px;
-    padding: 14px 18px; box-shadow: var(--shadow);
-  }
+  .panel { background: var(--paper); border: 3px solid #93c5fd; border-radius: 18px; padding: 14px 18px; box-shadow: var(--shadow); }
   .hud-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .hud-card { background: var(--paper); border: 2.5px solid #7dd3fc; border-radius: 14px; padding: 9px 13px; }
   .hud-card.danger { border-color: var(--coral-deep); background: #fff1f2; }
-  .hud-card.paused { border-color: var(--sun-deep); background: #fef9c3; }
   .hud-title { font-size: 16px; font-weight: 900; }
   .hud-sub { font-size: 12px; font-weight: 800; color: var(--ink-soft); }
   .timer-num { font-size: 22px; font-weight: 900; color: var(--river-deep); }
   .timer-num.urgent { color: var(--coral-deep); }
 
+  .mode-badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 900; margin-right: 6px; }
+  .mode-bonus { background: #fef3c7; color: #92400e; border: 1.5px solid #d97706; }
+  .mode-speed { background: #fee2e2; color: #991b1b; border: 1.5px solid #dc2626; }
+  .mode-normal { background: #e0f2fe; color: #075985; border: 1.5px solid #0284c7; }
+
   .groups-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
-  .group-card {
-    background: #fff; border: 2.5px solid #cbd5e1; border-radius: 14px; padding: 10px 12px;
-    display: flex; flex-direction: column; gap: 6px;
-  }
+  .group-card { background: #fff; border: 2.5px solid #cbd5e1; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
   .group-card.active { border-color: var(--coral-deep); box-shadow: 0 0 0 3px rgba(229,107,111,.2); background: #fffaf9; }
   .role-tag { display: inline-block; font-size: 12px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: #eef5f8; color: #173f52; margin: 2px 3px 0 0; }
   .bet-chip { font-size: 12px; font-weight: 900; padding: 3px 8px; border-radius: 8px; border: 1.5px solid #d97706; background: #fffbeb; color: #92400e; cursor: pointer; }
   .bet-chip.armed { background: #d97706; color: #fff; }
 
-  .quiz-grid { display: grid; grid-template-columns: 380px 1fr; gap: 16px; align-items: stretch; }
+  .quiz-grid { display: grid; grid-template-columns: 360px 1fr; gap: 16px; align-items: stretch; }
   .illus-card { background: linear-gradient(180deg, #e8f5fd, #fdf8e7); border: 2.5px solid #7dd3fc; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-  .illus-img { width: 100%; height: 235px; object-fit: cover; border-radius: 12px; border: 3px solid #fff; background: #dbeafe; cursor: zoom-in; }
+  .illus-img { width: 100%; height: 220px; object-fit: cover; border-radius: 12px; border: 3px solid #fff; background: #dbeafe; cursor: zoom-in; }
   .q-text { font-size: 23px; font-weight: 900; line-height: 1.38; margin: 6px 0 10px; }
   .scaffold { background: #fff6e8; border-left: 4px solid #d97706; padding: 8px 12px; border-radius: 8px; font-size: 15px; font-weight: 800; display: none; margin-bottom: 10px; }
   .scaffold.show { display: block; }
   .opts-2col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .opt-btn {
-    background: #f0f9ff; border: 2.5px solid #7dd3fc; border-radius: 14px; padding: 13px 15px;
-    font-size: 18px; font-weight: 800; text-align: left; cursor: pointer; display: flex; gap: 10px; align-items: center;
-  }
-  .opt-btn:hover:not(:disabled) { background: #fef3c7; border-color: var(--sun-deep); }
+  .opt-btn { background: #f0f9ff; border: 2.5px solid #7dd3fc; border-radius: 14px; padding: 13px 15px; font-size: 18px; font-weight: 800; text-align: left; cursor: pointer; display: flex; gap: 10px; align-items: center; }
+  .opt-btn:hover:not(:disabled) { background: #fef3c7; border-color: #c98a18; }
   .opt-btn.ok { background: #bbf7d0; border-color: var(--leaf); color: #14532d; }
   .opt-btn.no { background: #fecdd3; border-color: var(--coral-deep); opacity: .75; }
   .opt-tag { width: 34px; height: 34px; border-radius: 9px; background: var(--river-deep); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; flex-shrink: 0; }
-  .feedback-row { display: none; margin-top: 12px; background: #ecfdf5; border: 2.5px solid var(--leaf); border-radius: 14px; padding: 12px 14px; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+
+  .feedback-row { display: none; margin-top: 12px; background: #ecfdf5; border: 2.5px solid var(--leaf); border-radius: 14px; padding: 12px 14px; gap: 10px; flex-direction: column; }
   .feedback-row.show { display: flex; }
+  .steal-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; background: #fff7ed; border: 1.5px dashed #ea580c; border-radius: 10px; padding: 8px 10px; }
+  .steal-pick { padding: 4px 10px; border-radius: 8px; border: 2px solid #cbd5e1; background: #fff; font-weight: 900; cursor: pointer; }
+  .steal-pick.picked { border-color: #ea580c; background: #ffedd5; color: #9a3412; }
 
   .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,.72); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
   .modal-bg.open { display: flex; }
   .modal-card { background: var(--paper); border: 4px solid var(--river-deep); border-radius: 22px; padding: 22px 26px; width: 94%; max-width: 900px; max-height: 90vh; overflow-y: auto; }
-  canvas { width: 100%; height: 190px; border-radius: 12px; background: #d9eef5; display: block; margin: 10px 0; }
+  canvas { width: 100%; height: 185px; border-radius: 12px; background: #d9eef5; display: block; margin: 10px 0; }
   .cheat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
   .cheat-item { background: var(--cream); border: 2px solid #e5b75a; border-radius: 14px; padding: 12px; }
-  .score-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 12px; }
+  .score-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 8px; margin-top: 12px; }
   .s-box { background: #f0f9ff; border: 2px solid #7dd3fc; border-radius: 12px; padding: 8px 10px; }
 
   @media (max-width: 980px) {
@@ -108,30 +96,30 @@
 <body>
 <header>
   <div>
-    <div class="brand">🌊 曾文溪防線守衛戰 <span style="font-size:13px;background:var(--sun);color:#3d2c05;padding:2px 9px;border-radius:999px;">整合版</span></div>
+    <div class="brand">🌊 曾文溪防線守衛戰 <span style="font-size:13px;background:var(--sun);color:#3d2c05;padding:2px 9px;border-radius:999px;">整合 v1.1</span></div>
     <div class="brand-sub" id="sourceStatus">題庫載入中...</div>
   </div>
   <div class="top-btns">
     <select id="bankSelect">
       <option value="./questions/bank-40-5上.json">40 題完整版（5上跨四科）</option>
+      <option value="./questions/bank-20-bonus-speed.json">20 題加分＋加速挑戰版</option>
       <option value="./questions/bank-20-sprint.json">20 題快節奏版</option>
     </select>
     <label class="pill-btn warn">匯入 JSON <input type="file" id="jsonFileInput" accept=".json" hidden /></label>
     <button class="pill-btn" onclick="openCheatModal()">📖 地形小抄</button>
     <button class="pill-btn sun" onclick="openScoreModal()">🏆 座號積分</button>
-    <button class="pill-btn active-bgm" id="bgmBtn" onclick="toggleBgm()">🎵 小品 開</button>
+    <button class="pill-btn active-bgm" id="bgmBtn" onclick="toggleBgm()">🎵 雙軌小品 開</button>
     <button class="pill-btn" id="soundBtn" onclick="toggleSound()">🔊 音效</button>
   </div>
 </header>
 <div class="water-strip"><div class="water-fill" id="waterBar"></div></div>
 
 <main>
-  <!-- 開局設定（固定 4 組・動態人數・隨機分組） -->
   <section class="panel" id="setupPanel">
-    <h2 style="margin:0 0 8px;">1938 堤防史與 2026 豪雨警戒（起算防線 50%）</h2>
+    <h2 style="margin:0 0 6px;">1938 堤防史與 2026 豪雨警戒（起算防線 50%）</h2>
     <p style="margin:0 0 10px;font-weight:700;color:var(--ink-soft);">
-      自 1938 年曾文溪沿岸堤防陸續築起後，這條「青暝蛇」不再隨意改道；然而 2026 年連日豪雨直撲流域，防線掉到 <b>50%</b>！
-      規則：答對 <b>+8%</b>（第 4 關 <b>+6%</b>）、3 連擊 <b>+5%</b>、答錯 <b>-20%</b>、超時 <b>-10%</b>；<b>85% 以上全班各 +1 分</b>；潰堤歸零重來但<b>保留個人／組別積分</b>。
+      自 1938 年曾文溪沿岸堤防陸續築起後，這條「青暝蛇」不再隨意改道；2026 年連日豪雨使防線掉到 <b>50%</b>。
+      答對 <b>+8%</b>（第 4 關 <b>+6%</b>）、3 連擊 <b>+5%</b>、答錯 <b>-20%</b>、超時 <b>-10%</b>；<b>85% 以上全班各 +1 分</b>；潰堤歸零重來但<b>保留積分</b>。
     </p>
     <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
       <label style="font-weight:800;">全班總人數：<input type="number" id="studentCount" min="4" max="60" value="24" style="width:76px;" /></label>
@@ -141,14 +129,13 @@
     <div class="groups-grid" id="setupGroups"></div>
   </section>
 
-  <!-- 遊戲主畫面 -->
   <section id="gameArea" style="display:none;flex-direction:column;gap:12px;">
     <div class="hud-row">
       <div class="hud-card" id="defenseCard">
         <div class="hud-title" id="defenseText">🛡️ 防線：50%</div>
         <div class="hud-sub">達標 85% 全班 +1｜潰堤保留積分重來</div>
       </div>
-      <div class="hud-card" id="timerCard">
+      <div class="hud-card">
         <div class="hud-title">⏳ 倒數：<span class="timer-num" id="timerText">--</span> 秒</div>
         <div class="hud-sub" id="timerSubText">第 1 關第 1 題暖身不計時</div>
       </div>
@@ -166,12 +153,13 @@
       <div class="quiz-grid">
         <div class="illus-card">
           <div style="font-weight:900;color:var(--river-deep);" id="storyTag">📍 流域情境</div>
-          <img class="illus-img" id="storyImg" src="./assets/basin.gif" alt="流域示意圖" onclick="openEventModal('🔍 地形放大檢視', document.getElementById('storyText').textContent, 0)" />
-          <div style="font-weight:800;font-size:14.5px;" id="storyText">情境載入中...</div>
+          <img class="illus-img" id="storyImg" src="./assets/basin.gif" alt="流域示意圖" onclick="openLeveeModal('🔍 地形與防線檢視', document.getElementById('storyText').textContent)" />
+          <div style="font-weight:800;font-size:14px;" id="storyText">情境載入中...</div>
           <div style="font-size:12px;color:var(--ink-soft);" id="imgHintSmall"></div>
         </div>
         <div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;">
+            <span id="modeBadge" class="mode-badge mode-normal">一般題</span>
             <span id="metaTags" style="font-size:13px;font-weight:800;color:var(--ink-soft);"></span>
             <button class="pill-btn" onclick="toggleScaffold()">💡 鷹架提示</button>
             <button class="pill-btn warn" id="rescueBtn" onclick="useRescue()">🃏 神救援停表 (3)</button>
@@ -181,10 +169,18 @@
           <div class="scaffold" id="scaffoldBox"></div>
           <div class="q-text" id="qText">題目載入中...</div>
           <div class="opts-2col" id="optsGrid"></div>
+
           <div class="feedback-row" id="feedbackRow">
-            <div style="font-weight:800;flex:1;min-width:220px;" id="feedbackText"></div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              <button class="pill-btn sun" id="stealBtn" onclick="awardStealPoint()">⚡ 搶答講理由 +1 分</button>
+            <div style="font-weight:800;" id="feedbackText"></div>
+            <div class="steal-bar" id="stealBar">
+              <span style="font-weight:900;color:#9a3412;">⚡ 搶答講理由 +1 分（先點舉手組別）：</span>
+              <button class="steal-pick" data-g="0" onclick="pickStealGroup(0)">第 1 組</button>
+              <button class="steal-pick" data-g="1" onclick="pickStealGroup(1)">第 2 組</button>
+              <button class="steal-pick" data-g="2" onclick="pickStealGroup(2)">第 3 組</button>
+              <button class="steal-pick" data-g="3" onclick="pickStealGroup(3)">第 4 組</button>
+              <button class="pill-btn sun" id="stealBtn" onclick="awardStealPoint()">確認給 +1 分</button>
+            </div>
+            <div style="display:flex;justify-content:flex-end;">
               <button class="pill-btn active-bgm" id="nextBtn" onclick="handleNext()">下一題 ➡️</button>
             </div>
           </div>
@@ -194,26 +190,23 @@
 
     <div class="panel" style="padding:12px 14px;">
       <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:900;">
-        <span>🛡️ 固定 4 組・小隊押注卡（作答前可點「押注」，答對組分 +1、答錯 -1）</span>
-        <span id="stealHint" style="color:var(--coral-deep);">答錯時可指定他組搶答講 1 句理由 +1 分</span>
+        <span>🎲 小隊押注卡（作答前可點「跟注：贏+1/輸-1」，答題後鎖定結算）</span>
+        <span style="color:#92400e;">提示：每組 1 張跟注卡，押主答組會不會答對</span>
       </div>
       <div class="groups-grid" id="liveGroups"></div>
     </div>
   </section>
 </main>
 
-<!-- 換關／事件／潰堤大型堤防演出彈窗 -->
 <div class="modal-bg" id="eventModal">
   <div class="modal-card" style="text-align:center;max-width:680px;">
     <h2 id="evTitle" style="margin:0 0 6px;">堤防防線演出</h2>
     <p id="evDesc" style="font-weight:800;margin:0;"></p>
-    <canvas id="leveeCanvas" width="640" height="190"></canvas>
-    <div id="evExtra" style="margin-bottom:10px;font-weight:800;"></div>
+    <canvas id="leveeCanvas" width="640" height="185"></canvas>
     <button class="pill-btn sun" style="font-size:17px;padding:8px 24px;" onclick="closeEventModal()">繼續</button>
   </div>
 </div>
 
-<!-- 地形小抄彈窗 -->
 <div class="modal-bg" id="cheatModal">
   <div class="modal-card">
     <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -228,7 +221,6 @@
   </div>
 </div>
 
-<!-- 座號積分榜彈窗 -->
 <div class="modal-bg" id="scoreModal">
   <div class="modal-card">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
@@ -245,33 +237,32 @@
 
 <script>
 const ROLES = ["水文觀測官", "史料考據員", "沙包指揮官", "防線紀錄員", "黑琵生態大使"];
-const STORAGE_KEY = "zengwen_integrated_v1";
-const FOLDER_GIF = {
-  1: "./assets/pothole.gif",
-  2: "./assets/meander.gif",
-  3: "./assets/terrace.gif",
-  4: "./assets/basin.gif"
-};
-const FALLBACK_SVG = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="235"><rect width="400" height="235" fill="#e0f2fe"/><path d="M0 165 Q130 120 260 165 T400 155 L400 235 L0 235 Z" fill="#2e8bc0"/><text x="200" y="95" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">曾文溪流域示意備援</text></svg>');
-
+const STORAGE_KEY = "zengwen_integrated_v1_1";
+const STAGE_GIF = { 1: "./assets/pothole.gif", 2: "./assets/meander.gif", 3: "./assets/terrace.gif", 4: "./assets/basin.gif" };
+const FALLBACK_SVG = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="220"><rect width="400" height="220" fill="#e0f2fe"/><path d="M0 155 Q130 112 260 155 T400 145 L400 220 L0 220 Z" fill="#2e8bc0"/><text x="200" y="88" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">曾文溪流域示意備援</text></svg>');
 const FALLBACK_BANK = {
   meta: { title: "內建備援題庫" },
   questions: [
-    { id: "Q01", stage: 1, type: "tf", timeSec: 20, subjects: ["自然"], standards: ["INd-II-5"], question: "壺穴是由水流帶動砂石旋轉磨蝕形成的嗎？", scaffold: "看砂石與旋轉磨蝕。", options: ["是", "否"], answer: 0, explain: "流水漩渦帶動砂石磨蝕形成壺穴。" },
-    { id: "Q02", stage: 2, type: "mcq", timeSec: 20, subjects: ["社會"], standards: ["Cb-III-1"], question: "黑水溝指的是哪片海域？", scaffold: "臺灣海峽。", options: ["臺灣海峽", "太平洋", "日本海"], answer: 0, explain: "早期航行風險高，常稱臺灣海峽為黑水溝。" },
-    { id: "Q03", stage: 3, type: "mcq", timeSec: 20, subjects: ["社會"], standards: ["Cb-III-2"], question: "縱貫線鐵路全線通車於哪一年？", scaffold: "1908 年。", options: ["1908 年", "1850 年", "2000 年"], answer: 0, explain: "1908 年縱貫線全線通車。" },
-    { id: "Q04", stage: 4, type: "mcq", timeSec: 20, subjects: ["自然"], standards: ["INg-III-3"], question: "濕地最重要的防洪功能之一是？", scaffold: "蓄水緩衝與淨水。", options: ["蓄水緩衝與淨水", "加速淹水", "製造塑膠"], answer: 0, explain: "濕地可調蓄洪峰並淨化水質。" }
+    { id: "Q01", stage: 1, type: "tf", mode: "normal", timeSec: 20, subjects: ["自然"], standards: ["INd-II-5"], question: "壺穴是由水流帶動砂石旋轉磨蝕形成的嗎？", scaffold: "砂石＋旋轉磨蝕。", options: ["是", "否"], answer: 0, explain: "流水漩渦帶動砂石磨蝕形成壺穴。" },
+    { id: "Q02", stage: 2, type: "mcq", mode: "speed", timeSec: 15, subjects: ["社會"], standards: ["Cb-III-1"], question: "黑水溝指的是哪片海域？", scaffold: "臺灣海峽。", options: ["臺灣海峽", "太平洋", "日本海"], answer: 0, explain: "早期航行風險高，常稱臺灣海峽為黑水溝。" },
+    { id: "Q03", stage: 3, type: "mcq", mode: "bonus", timeSec: 20, subjects: ["社會"], standards: ["Cb-III-2"], question: "縱貫線鐵路全線通車於哪一年？", scaffold: "1908 年。", options: ["1908 年", "1850 年", "2000 年"], answer: 0, explain: "1908 年縱貫線全線通車。" },
+    { id: "Q04", stage: 4, type: "mcq", mode: "bonus", timeSec: 20, subjects: ["自然"], standards: ["INg-III-3"], question: "濕地最重要的防洪功能之一是？", scaffold: "蓄水緩衝與淨水。", options: ["蓄水緩衝與淨水", "加速淹水", "製造塑膠"], answer: 0, explain: "濕地可調蓄洪峰並淨化水質。" }
   ]
 };
 
 let masterBank = null, questions = [], qIdx = 0;
 let defense = 50, combo = 0, maxCombo = 0, rescueLeft = 3;
-let activeGroup = 0, roleShift = 0, groups = [[],[],[],[]], groupScores = [0,0,0,0], betsArmed = [false,false,false,false];
+let activeGroup = 0, stealGroup = null, roleShift = 0;
+let groups = [[],[],[],[]], groupScores = [0,0,0,0], betsArmed = [false,false,false,false];
 let seatScores = {}, seatAns = {}, totalStudents = 24;
 let answered = false, stealUsed = false, orderPicked = [], comboBonusUsed = {};
 let timerId = null, timeLeft = 20, timerPaused = false, modalCb = null;
+
+// 雙軌低音 BGM（旋律 + 低通濾波低音）
 let soundOn = true, bgmOn = true, audioCtx = null, bgmTimer = null, bgmNote = 0;
-const MELODY = [392, 440, 493.88, 440, 329.63, 392, 329.63, 293.66];
+const MELODY = [392.00, 440.00, 493.88, 440.00, 329.63, 392.00, 329.63, 293.66];
+const BASS = [196.00, 196.00, 164.81, 164.81, 146.83, 146.83, 196.00, 196.00];
+const BOSS_BASS = [130.81, 130.81, 110.00, 110.00, 98.00, 98.00, 110.00, 98.00];
 
 const $ = (id) => document.getElementById(id);
 
@@ -279,22 +270,18 @@ function initSeats() {
   for (let i = 1; i <= 60; i++) { seatScores[i] = 0; seatAns[i] = 0; }
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const p = JSON.parse(raw);
-      seatScores = { ...seatScores, ...(p.seatScores || {}) };
-      seatAns = { ...seatAns, ...(p.seatAns || {}) };
-    }
+    if (raw) { const p = JSON.parse(raw); seatScores = { ...seatScores, ...(p.seatScores || {}) }; seatAns = { ...seatAns, ...(p.seatAns || {}) }; }
   } catch (_) {}
 }
 function saveSeats() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ seatScores, seatAns })); } catch (_) {} }
 
-function playTone(freq, ms, gainVal = 0.025) {
+function playTone(freq, ms, gainVal = 0.025, type = "sine", cutoff = 850) {
   if (!soundOn) return;
   try {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
     const osc = audioCtx.createOscillator(), flt = audioCtx.createBiquadFilter(), g = audioCtx.createGain();
-    osc.type = "sine"; osc.frequency.value = freq; flt.type = "lowpass"; flt.frequency.value = 850;
+    osc.type = type; osc.frequency.value = freq; flt.type = "lowpass"; flt.frequency.value = cutoff;
     const now = audioCtx.currentTime;
     g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(gainVal, now + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, now + ms / 1000);
     osc.connect(flt); flt.connect(g); g.connect(audioCtx.destination);
@@ -304,9 +291,15 @@ function playTone(freq, ms, gainVal = 0.025) {
 function startBgm() {
   clearInterval(bgmTimer);
   if (!bgmOn) return;
-  bgmTimer = setInterval(() => { if (bgmOn) playTone(MELODY[bgmNote++ % MELODY.length], 380, 0.012); }, 560);
+  bgmTimer = setInterval(() => {
+    if (!bgmOn) return;
+    const i = bgmNote++ % MELODY.length;
+    const isBoss = questions[qIdx]?.stage === 4;
+    playTone(MELODY[i], 380, 0.014, "sine", 780);
+    playTone(isBoss ? BOSS_BASS[i] : BASS[i], 460, isBoss ? 0.024 : 0.015, "triangle", 400);
+  }, 540);
 }
-function toggleBgm() { bgmOn = !bgmOn; $("bgmBtn").textContent = bgmOn ? "🎵 小品 開" : "🎵 小品 關"; $("bgmBtn").classList.toggle("active-bgm", bgmOn); bgmOn ? startBgm() : clearInterval(bgmTimer); }
+function toggleBgm() { bgmOn = !bgmOn; $("bgmBtn").textContent = bgmOn ? "🎵 雙軌小品 開" : "🎵 雙軌小品 關"; $("bgmBtn").classList.toggle("active-bgm", bgmOn); bgmOn ? startBgm() : clearInterval(bgmTimer); }
 function toggleSound() { soundOn = !soundOn; $("soundBtn").textContent = soundOn ? "🔊 音效" : "🔇 靜音"; }
 
 async function loadBank(url) {
@@ -334,32 +327,25 @@ function shuffleGroups() {
   groups.forEach(g => g.sort((a,b) => a - b));
   renderSetupGroups();
 }
-
 function roleList(members, shift) {
   return members.map((seat, i) => `${seat}號·${ROLES[(i + shift) % ROLES.length]}${i >= ROLES.length ? "(副)" : ""}`);
 }
-
 function renderSetupGroups() {
   $("setupGroups").innerHTML = groups.map((m, gi) => `
-    <div class="group-card">
-      <strong>第 ${gi + 1} 組（${m.length} 人）</strong>
-      <div>${roleList(m, 0).map(t => `<span class="role-tag">${t}</span>`).join("")}</div>
-    </div>
+    <div class="group-card"><strong>第 ${gi + 1} 組（${m.length} 人）</strong><div>${roleList(m, 0).map(t => `<span class="role-tag">${t}</span>`).join("")}</div></div>
   `).join("");
 }
-
 function renderLiveGroups() {
   $("liveGroups").innerHTML = groups.map((m, gi) => `
     <div class="group-card ${gi === activeGroup ? "active" : ""}">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <strong>第 ${gi + 1} 組｜${groupScores[gi]} 分</strong>
-        <button class="bet-chip ${betsArmed[gi] ? "armed" : ""}" onclick="toggleBet(${gi})">${betsArmed[gi] ? "已押注" : "押注"}</button>
+        <button class="bet-chip ${betsArmed[gi] ? "armed" : ""}" ${answered ? "disabled" : ""} onclick="toggleBet(${gi})">${betsArmed[gi] ? "已跟注" : "跟注"}</button>
       </div>
       <div>${roleList(m, roleShift).map(t => `<span class="role-tag">${t}</span>`).join("")}</div>
     </div>
   `).join("");
 }
-
 function toggleBet(gi) { if (!answered) { betsArmed[gi] = !betsArmed[gi]; renderLiveGroups(); } }
 
 function setDefense(v) {
@@ -368,21 +354,20 @@ function setDefense(v) {
   $("defenseText").textContent = `🛡️ 防線：${defense}%`;
   $("defenseCard").classList.toggle("danger", defense <= 25);
 }
-
-function drawLevee(title, desc, extra = "") {
+function drawLevee(title, desc) {
   const c = $("leveeCanvas"), ctx = c.getContext("2d");
   ctx.clearRect(0, 0, c.width, c.height);
   ctx.fillStyle = "#d9eef5"; ctx.fillRect(0, 0, c.width, c.height);
   const waterH = Math.max(18, (100 - defense) * 1.45 + 18);
   ctx.fillStyle = defense <= 25 ? "#b93842" : "#2e8bc0";
   ctx.fillRect(0, c.height - waterH, c.width, waterH);
-  ctx.fillStyle = "#a47c48"; ctx.fillRect(220, 72, 200, 118);
+  ctx.fillStyle = "#a47c48"; ctx.fillRect(220, 72, 200, 113);
   ctx.fillStyle = "#0f172a"; ctx.font = "900 18px sans-serif";
   ctx.fillText(`防線穩固度：${defense}%`, 18, 30);
-  $("evTitle").textContent = title; $("evDesc").textContent = desc; $("evExtra").textContent = extra;
+  $("evTitle").textContent = title; $("evDesc").textContent = desc;
   $("eventModal").classList.add("open");
 }
-function openEventModal(t, d, _, cb) { clearInterval(timerId); modalCb = cb || null; drawLevee(t, d); }
+function openLeveeModal(t, d, cb) { clearInterval(timerId); modalCb = cb || null; drawLevee(t, d); }
 function closeEventModal() { $("eventModal").classList.remove("open"); if (modalCb) { const fn = modalCb; modalCb = null; fn(); } else if (!answered) resumeTimer(); }
 
 function startGame() {
@@ -396,11 +381,11 @@ function startGame() {
 }
 
 function renderQuestion() {
-  clearInterval(timerId); answered = false; stealUsed = false; orderPicked = []; timerPaused = false;
+  clearInterval(timerId); answered = false; stealUsed = false; stealGroup = null; orderPicked = []; timerPaused = false;
   const q = questions[qIdx];
   const prevStage = qIdx > 0 ? questions[qIdx - 1].stage : q.stage;
   if (qIdx > 0 && q.stage !== prevStage) {
-    openEventModal(`進入第 ${q.stage} 關！`, `目前防線 ${defense}%（85% 以上全班 +1 分），角色順時針輪轉。`, 0, () => renderQuestionBody(q));
+    openLeveeModal(`進入第 ${q.stage} 關！`, `目前防線 ${defense}%（85% 以上全班 +1 分），角色順時針輪轉。`, () => renderQuestionBody(q));
     return;
   }
   renderQuestionBody(q);
@@ -408,6 +393,9 @@ function renderQuestion() {
 
 function renderQuestionBody(q) {
   const isWarmup = qIdx === 0 && q.stage === 1;
+  const mode = q.mode || "normal";
+  $("modeBadge").className = `mode-badge mode-${mode}`;
+  $("modeBadge").textContent = mode === "bonus" ? "⭐ 加分題" : mode === "speed" ? "⚡ 加速題" : "一般題";
   $("progressText").textContent = `第 ${q.stage} 關・${qIdx + 1} / ${questions.length}`;
   $("groupTurnText").textContent = `🎤 主答：第 ${activeGroup + 1} 組`;
   $("metaTags").textContent = `${(q.subjects||[]).join("・")}｜${(q.standards||[]).join(", ")}`;
@@ -415,17 +403,19 @@ function renderQuestionBody(q) {
   $("scaffoldBox").textContent = q.scaffold || "無提示";
   $("scaffoldBox").classList.remove("show");
   $("feedbackRow").classList.remove("show");
-  $("stealBtn").disabled = false; $("stealBtn").textContent = "⚡ 搶答講理由 +1 分";
+  $("stealBar").style.display = "none";
+  $("stealBtn").disabled = false; $("stealBtn").textContent = "確認給 +1 分";
+  document.querySelectorAll(".steal-pick").forEach(b => b.classList.remove("picked"));
   $("resumeBtn").style.display = "none";
   $("submitOrderBtn").style.display = q.type === "order" ? "inline-block" : "none";
   $("nextBtn").textContent = qIdx + 1 >= questions.length ? "🏁 結算" : "下一題 ➡️";
 
-  const img = $("storyImg"), src = FOLDER_GIF[q.stage] || "./assets/basin.gif";
+  const img = $("storyImg");
   $("imgHintSmall").textContent = "";
   img.onerror = () => { img.onerror = null; img.src = FALLBACK_SVG; $("imgHintSmall").textContent = "（使用內建示意備援）"; };
-  img.src = src;
+  img.src = STAGE_GIF[q.stage] || "./assets/basin.gif";
   $("storyTag").textContent = `📍 第 ${q.stage} 關巡守`;
-  $("storyText").textContent = q.explain ? `留意「${(q.subjects||["流域"]).join("/")}」線索，與組員討論後再拍板。` : "";
+  $("storyText").textContent = `留意「${(q.subjects||["流域"]).join("/")}」線索，組員討論後由主答組拍板。`;
 
   const grid = $("optsGrid"); grid.innerHTML = "";
   const list = q.type === "order" ? q.items : q.options;
@@ -444,7 +434,7 @@ function renderQuestionBody(q) {
     if (timerPaused || answered) return;
     timeLeft--; $("timerText").textContent = timeLeft;
     $("timerText").classList.toggle("urgent", timeLeft <= 6);
-    if (timeLeft <= 0) { clearInterval(timerId); setDefense(defense - 10); playTone(260, 220); checkBreachOrFinish(false, "時間到！防線 -10%"); }
+    if (timeLeft <= 0) { clearInterval(timerId); setDefense(defense - 10); playTone(260, 220, 0.025, "triangle", 450); checkBreachOrFinish(false); }
   }, 1000);
 }
 
@@ -463,45 +453,55 @@ function judge(choice, btn) {
   const ok = q.type === "order" ? Array.isArray(q.answer) && q.answer.every((v, i) => orderPicked[i] === v) : choice === q.answer;
 
   if (btn) btn.classList.add(ok ? "ok" : "no");
+  const betLog = [];
+  betsArmed.forEach((armed, gi) => {
+    if (!armed) return;
+    groupScores[gi] += ok ? 1 : -1;
+    betLog.push(`第${gi+1}組${ok ? "+1" : "-1"}`);
+  });
+  betsArmed = [false,false,false,false];
+
   if (ok) {
     combo++; maxCombo = Math.max(maxCombo, combo);
-    const gain = q.stage === 4 ? 6 : 8;
+    const gain = (q.stage === 4 ? 6 : 8) + (q.mode === "bonus" ? 4 : 0);
     let msg = `答對！防線 +${gain}%`;
     setDefense(defense + gain);
     if (combo >= 3 && !comboBonusUsed[q.stage]) { comboBonusUsed[q.stage] = true; setDefense(defense + 5); msg += "、3連擊 +5%"; }
-    groupScores[activeGroup] += 2;
+    groupScores[activeGroup] += q.mode === "bonus" ? 3 : 2;
     groups[activeGroup].forEach(s => { seatScores[s] = (seatScores[s]||0) + 1; seatAns[s] = (seatAns[s]||0) + 1; });
-    playTone(587, 150);
-    $("feedbackText").textContent = `✅ ${msg}｜${q.explain || ""}`;
+    playTone(587, 150, 0.03, "sine", 860);
+    $("feedbackText").textContent = `✅ ${msg}${betLog.length ? `｜跟注：${betLog.join("、")}` : ""}｜${q.explain || ""}`;
   } else {
-    combo = 0; setDefense(defense - 20); playTone(240, 220);
-    $("feedbackText").textContent = `❌ 答錯！防線 -20%（可由他組搶答講理由 +1 分）｜${q.explain || ""}`;
+    combo = 0; setDefense(defense - 20);
+    playTone(220, 240, 0.03, "triangle", 420);
+    $("stealBar").style.display = "flex";
+    $("feedbackText").textContent = `❌ 答錯！防線 -20%${betLog.length ? `｜跟注：${betLog.join("、")}` : ""}｜${q.explain || ""}`;
   }
-  betsArmed.forEach((armed, gi) => { if (armed) groupScores[gi] += ok ? 1 : -1; });
-  betsArmed = [false,false,false,false];
   saveSeats(); renderLiveGroups();
   $("feedbackRow").classList.add("show");
-  checkBreachOrFinish(ok, q.explain || "");
+  checkBreachOrFinish(ok);
 }
 
-function checkBreachOrFinish(ok, explain) {
+function pickStealGroup(gi) {
+  stealGroup = gi;
+  document.querySelectorAll(".steal-pick").forEach(b => b.classList.toggle("picked", Number(b.dataset.g) === gi));
+}
+function awardStealPoint() {
+  if (stealUsed || stealGroup === null) return;
+  stealUsed = true;
+  groupScores[stealGroup] += 1;
+  groups[stealGroup].forEach(s => seatScores[s] = (seatScores[s]||0) + 1);
+  saveSeats(); renderLiveGroups(); playTone(659, 150, 0.03, "sine", 880);
+  $("stealBtn").disabled = true; $("stealBtn").textContent = `✅ 已給第 ${stealGroup + 1} 組 +1 分`;
+}
+
+function checkBreachOrFinish(ok) {
   if (defense === 0) {
-    openEventModal("防線潰堤（0%）！", "個人與組別積分已保留，按「繼續」從 50% 重新挑戰本輪。", 0, () => startGame());
+    openLeveeModal("防線潰堤（0%）！", "個人與組別積分已保留，按「繼續」從 50% 重新挑戰本輪。", () => startGame());
   } else if (!ok && qIdx + 1 >= questions.length) {
     showFinalModal();
   }
 }
-
-function awardStealPoint() {
-  if (stealUsed) return;
-  stealUsed = true;
-  const target = (activeGroup + 1) % 4;
-  groupScores[target] += 1;
-  groups[target].forEach(s => seatScores[s] = (seatScores[s]||0) + 1);
-  saveSeats(); renderLiveGroups(); playTone(659, 150);
-  $("stealBtn").disabled = true; $("stealBtn").textContent = `✅ 第 ${target + 1} 組搶答 +1 分`;
-}
-
 function handleNext() {
   activeGroup = (activeGroup + 1) % 4;
   roleShift = (roleShift + 1) % ROLES.length;
@@ -509,14 +509,12 @@ function handleNext() {
   if (qIdx >= questions.length) { showFinalModal(); return; }
   renderQuestion();
 }
-
 function showFinalModal() {
   const pass = defense >= 85;
   if (pass) awardAllClass(false);
-  openEventModal(
+  openLeveeModal(
     pass ? "🏆 守衛成功！全班各 +1 分" : "🛡️ 挑戰完成！防線結算",
     `最終防線 ${defense}%｜最高連擊 ${maxCombo} 次｜各組：${groupScores.map((s,i)=>`第${i+1}組 ${s}分`).join("、")}`,
-    0,
     () => { $("gameArea").style.display = "none"; $("setupPanel").style.display = "block"; }
   );
 }
@@ -524,20 +522,17 @@ function showFinalModal() {
 function useRescue() {
   if (rescueLeft <= 0 || answered) return;
   rescueLeft--; timerPaused = true;
-  $("rescueBtn").textContent = `🃏 神救援停表 (${rescueLeft})`;
-  $("rescueBtn").disabled = rescueLeft <= 0;
-  $("resumeBtn").style.display = "inline-block";
-  $("scaffoldBox").classList.add("show");
+  $("rescueBtn").textContent = `🃏 神救援停表 (${rescueLeft})`; $("rescueBtn").disabled = rescueLeft <= 0;
+  $("resumeBtn").style.display = "inline-block"; $("scaffoldBox").classList.add("show");
   $("timerSubText").textContent = "⏸️ 已停表，全班討論後按「繼續倒數」";
 }
 function resumeTimer() { timerPaused = false; $("resumeBtn").style.display = "none"; $("timerSubText").textContent = "倒數中"; }
 function toggleScaffold() { $("scaffoldBox").classList.toggle("show"); }
-
 function openCheatModal() { timerPaused = true; $("cheatModal").classList.add("open"); }
 function closeCheatModal() { $("cheatModal").classList.remove("open"); if (!answered) timerPaused = false; }
 function openScoreModal() { renderScoreGrid(); $("scoreModal").classList.add("open"); }
 function closeScoreModal() { $("scoreModal").classList.remove("open"); }
-function awardAllClass(notify = true) { for (let i = 1; i <= totalStudents; i++) seatScores[i] = (seatScores[i]||0) + 1; saveSeats(); renderScoreGrid(); if (notify) playTone(659, 180); }
+function awardAllClass(notify = true) { for (let i = 1; i <= totalStudents; i++) seatScores[i] = (seatScores[i]||0) + 1; saveSeats(); renderScoreGrid(); if (notify) playTone(659, 180, 0.03, "sine", 880); }
 function resetSeatScores() { for (let i = 1; i <= 60; i++) { seatScores[i] = 0; seatAns[i] = 0; } saveSeats(); renderScoreGrid(); }
 function renderScoreGrid() {
   $("scoreGrid").innerHTML = Array.from({ length: totalStudents }, (_, i) => i + 1).map(n => `
