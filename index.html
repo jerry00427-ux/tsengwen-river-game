@@ -11,6 +11,18 @@
     --leaf: #388e5c; --leaf-soft: #d7f0df; --sun: #f6c453; --coral: #e56b6f;
     --coral-deep: #b93842; --shadow: 0 6px 0 rgba(20, 93, 160, 0.12);
   }
+  .toast-tip {
+    display: none;
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #fef3c7;
+    border: 2px solid #d97706;
+    color: #78350f;
+    font-size: 14px;
+    font-weight: 900;
+  }
+  .toast-tip.show { display: block; }
   * { box-sizing: border-box; font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif; }
   body {
     margin: 0; min-height: 100vh; color: var(--ink);
@@ -193,6 +205,7 @@
         <span>🎲 小隊押注卡（作答前可點「跟注：贏+1/輸-1」，答題後鎖定結算）</span>
         <span style="color:#92400e;">提示：每組 1 張跟注卡，押主答組會不會答對</span>
       </div>
+      <div class="toast-tip" id="mechToast"></div>
       <div class="groups-grid" id="liveGroups"></div>
     </div>
   </section>
@@ -340,13 +353,49 @@ function renderLiveGroups() {
     <div class="group-card ${gi === activeGroup ? "active" : ""}">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <strong>第 ${gi + 1} 組｜${groupScores[gi]} 分</strong>
-        <button class="bet-chip ${betsArmed[gi] ? "armed" : ""}" ${answered ? "disabled" : ""} onclick="toggleBet(${gi})">${betsArmed[gi] ? "已跟注" : "跟注"}</button>
+        <button class="bet-chip ${betsArmed[gi] ? "armed" : ""}" onclick="toggleBet(${gi})">${betsArmed[gi] ? "已跟注" : "跟注"}</button>
       </div>
       <div>${roleList(m, roleShift).map(t => `<span class="role-tag">${t}</span>`).join("")}</div>
     </div>
   `).join("");
 }
-function toggleBet(gi) { if (!answered) { betsArmed[gi] = !betsArmed[gi]; renderLiveGroups(); } }
+
+function showMechToast(msg, isWarn = true) {
+  const el = $("mechToast");
+  if (!el) return;
+  el.textContent = msg;
+  el.style.background = isWarn ? "#fef3c7" : "#dcfce7";
+  el.style.borderColor = isWarn ? "#d97706" : "#16a34a";
+  el.style.color = isWarn ? "#78350f" : "#14532d";
+  el.classList.add("show");
+  clearTimeout(showMechToast._t);
+  showMechToast._t = setTimeout(() => el.classList.remove("show"), 3200);
+}
+
+function toggleBet(gi) {
+  if ($("gameArea").style.display === "none") {
+    showMechToast("請先按「開始守衛」，開局後才能使用小隊跟注卡。");
+    return;
+  }
+  if (answered) {
+    showMechToast("本題已經作答並結算，請按「下一題」後再跟注。");
+    return;
+  }
+  const q = questions[qIdx];
+  if (qIdx === 0 && q?.stage === 1) {
+    showMechToast("第 1 關第 1 題是暖身題，第 2 題起再開放跟注卡。");
+    return;
+  }
+  betsArmed[gi] = !betsArmed[gi];
+  playTone(betsArmed[gi] ? 587 : 440, 90, 0.025, "sine", 820);
+  renderLiveGroups();
+  showMechToast(
+    betsArmed[gi]
+      ? `第 ${gi + 1} 組已啟動跟注卡（主答答對 +1 分、答錯 -1 分）`
+      : `第 ${gi + 1} 組已取消跟注卡`,
+    false
+  );
+}
 
 function setDefense(v) {
   defense = Math.max(0, Math.min(100, v));
@@ -374,6 +423,8 @@ function startGame() {
   if (!questions.length) return;
   qIdx = 0; activeGroup = 0; roleShift = 0; combo = 0; maxCombo = 0; rescueLeft = 3; comboBonusUsed = {};
   groupScores = [0,0,0,0]; betsArmed = [false,false,false,false];
+  $("rescueBtn").textContent = "🃏 神救援停表 (3)";
+  $("rescueBtn").disabled = false;
   setDefense(50);
   $("setupPanel").style.display = "none"; $("gameArea").style.display = "flex";
   startBgm();
@@ -520,13 +571,44 @@ function showFinalModal() {
 }
 
 function useRescue() {
-  if (rescueLeft <= 0 || answered) return;
-  rescueLeft--; timerPaused = true;
-  $("rescueBtn").textContent = `🃏 神救援停表 (${rescueLeft})`; $("rescueBtn").disabled = rescueLeft <= 0;
-  $("resumeBtn").style.display = "inline-block"; $("scaffoldBox").classList.add("show");
-  $("timerSubText").textContent = "⏸️ 已停表，全班討論後按「繼續倒數」";
+  const q = questions[qIdx];
+  if (answered) {
+    showMechToast("本題已作答，不需要再使用神救援停表。");
+    return;
+  }
+  if (qIdx === 0 && q?.stage === 1) {
+    showMechToast("第 1 關第 1 題暖身不計時，不用扣神救援次數！");
+    return;
+  }
+  if (rescueLeft <= 0) {
+    showMechToast("神救援停表已用完（每局 3 次），可改用「鷹架提示」或翻「地形小抄」。");
+    return;
+  }
+  if (timerPaused) {
+    showMechToast("目前已經在停表狀態，討論完請按「繼續倒數」。");
+    return;
+  }
+  rescueLeft--;
+  timerPaused = true;
+  $("rescueBtn").textContent = rescueLeft > 0 ? `🃏 神救援停表 (${rescueLeft})` : "🃏 神救援已用完";
+  $("rescueBtn").disabled = rescueLeft <= 0;
+  $("resumeBtn").style.display = "inline-block";
+  $("scaffoldBox").classList.add("show");
+  $("timerSubText").textContent = "⏸️ 神救援停表中：全班討論後請按「繼續倒數」";
+  playTone(523.25, 140, 0.03, "sine", 820);
+  showMechToast(`已啟動神救援停表（剩 ${rescueLeft} 次）＋開啟鷹架提示！`, false);
 }
-function resumeTimer() { timerPaused = false; $("resumeBtn").style.display = "none"; $("timerSubText").textContent = "倒數中"; }
+function resumeTimer() {
+  if (!timerPaused) {
+    showMechToast("目前正在倒數中，不需要按繼續。");
+    return;
+  }
+  timerPaused = false;
+  $("resumeBtn").style.display = "none";
+  $("timerSubText").textContent = "倒數中";
+  playTone(659.25, 100, 0.025, "sine", 840);
+  showMechToast("已恢復倒數，請主答組作答！", false);
+}
 function toggleScaffold() { $("scaffoldBox").classList.toggle("show"); }
 function openCheatModal() { timerPaused = true; $("cheatModal").classList.add("open"); }
 function closeCheatModal() { $("cheatModal").classList.remove("open"); if (!answered) timerPaused = false; }
