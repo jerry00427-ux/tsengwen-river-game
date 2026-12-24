@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>曾文溪防線守衛戰｜v2.6 教室大螢幕整合版</title>
+<title>曾文溪防線守衛戰｜v2.7 繪本與文化插畫全對齊版</title>
 <style>
   :root {
     --bg-paper: #F6F1E3;
@@ -91,7 +91,7 @@
   .stage-frame.alert-mode { border-color: #F59E0B; box-shadow: 0 0 0 4px rgba(245,158,11,0.28); }
   .zoom-badge { position: absolute; right: 10px; bottom: 10px; background: rgba(15,23,42,0.78); color: #fff; padding: 5px 12px; border-radius: 999px; font-size: 15px; font-weight: 900; pointer-events: none; }
 
-  /* 混合雙層防線橫幅：底層動態狀態 GIF／底圖 + 上層沙包徽章與水位刻度 */
+  /* 混合雙層防線橫幅 */
   .levee-banner {
     position: relative; height: 112px; border-radius: 16px; overflow: hidden;
     border: 3px solid var(--leaf); background: #DBEAFE; transition: border-color 0.25s ease;
@@ -182,7 +182,7 @@
 <header>
   <div class="brand">
     <span>🌊 曾文溪防線守衛戰</span>
-    <span class="brand-tag">v2.6 繪本故事整合版</span>
+    <span class="brand-tag">v2.7 繪本與文化插畫全對齊版</span>
   </div>
   <div class="top-btns">
     <button type="button" class="pill-btn" onclick="openStoryModal()">🎬 繪本故事</button>
@@ -248,7 +248,7 @@
           <img class="stage-img" id="storyImg" src="./assets/basin.gif" alt="流域示意圖" />
           <div class="zoom-badge">🔍 點圖放大</div>
         </div>
-        <!-- 混合雙層防線橫幅：底層動態狀態 GIF + 上層極簡刻度與沙包徽章 -->
+        <!-- 混合雙層防線橫幅 -->
         <div class="levee-banner" id="leveeBanner">
           <img class="levee-banner-bg" id="leveeBannerImg" src="./assets/levee-alert.gif" alt="防線狀態圖" />
           <div class="levee-banner-scrim">
@@ -307,7 +307,7 @@
   </div>
 </div>
 
-<!-- 繪本有聲書 4 幕故事彈窗 -->
+<!-- 繪本有聲書 6 幕完整故事彈窗（對齊 4 張新圖） -->
 <div class="modal-bg" id="storyModal">
   <div class="modal-card fullscreen">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -324,11 +324,13 @@
     <div class="story-caption-bar">
       <span id="storyCutText" style="flex:1;min-width:260px;"></span>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="pill-btn" style="font-size:16px;" onclick="setStoryCut(0)">1. 1938 築堤</button>
-        <button type="button" class="pill-btn warn" style="font-size:16px;" onclick="setStoryCut(1)">2. 2026 豪雨</button>
-        <button type="button" class="pill-btn" style="font-size:16px;" onclick="setStoryCut(2)">3. 文化與濕地</button>
-        <button type="button" class="pill-btn active-bgm" style="font-size:16px;" onclick="setStoryCut(3)">4. 守衛啟動</button>
-        <button type="button" class="pill-btn" style="font-size:16px;" id="storyPlayBtn" onclick="toggleStoryAuto()">⏸️ 暫停翻頁</button>
+        <button type="button" class="pill-btn" style="font-size:15px;" onclick="setStoryCut(0)">1. 1938 築堤</button>
+        <button type="button" class="pill-btn" style="font-size:15px;" onclick="setStoryCut(1)">2. 拜溪墘</button>
+        <button type="button" class="pill-btn" style="font-size:15px;" onclick="setStoryCut(2)">3. 守護地標</button>
+        <button type="button" class="pill-btn" style="font-size:15px;" onclick="setStoryCut(3)">4. 王船祈福</button>
+        <button type="button" class="pill-btn" style="font-size:15px;" onclick="setStoryCut(4)">5. 鐵橋演變</button>
+        <button type="button" class="pill-btn warn" style="font-size:15px;" onclick="setStoryCut(5)">6. 豪雨守衛</button>
+        <button type="button" class="pill-btn" style="font-size:15px;" id="storyPlayBtn" onclick="toggleStoryAuto()">⏸️ 暫停翻頁</button>
       </div>
     </div>
     <div class="role-guide-grid">
@@ -402,47 +404,105 @@
 </div>
 
 <script>
-const ASSET_VER = "20261224v6";
+const ASSET_VER = "20261224v7";
 const assetUrl = (p) => `${p}?v=${ASSET_VER}`;
 const ROLES = ["水文觀測官", "史料考據員", "沙包指揮官", "防線紀錄員", "黑琵生態大使"];
-const STORAGE_KEY = "zengwen_integrated_v2_6";
+const STORAGE_KEY = "zengwen_integrated_v2_7";
 
+/* 階段動態地形 GIF */
 const STAGE_GIF = {
   1: assetUrl("./assets/pothole.gif"),
   2: assetUrl("./assets/meander.gif"),
   3: assetUrl("./assets/terrace.gif"),
   4: assetUrl("./assets/basin.gif")
 };
+
+/* 防線狀態底圖 / GIF */
 const LEVEE_SAFE_IMG = assetUrl("./assets/levee-safe.jpg");
 const LEVEE_ALERT_IMG = assetUrl("./assets/levee-alert.gif");
 const LEVEE_OVERFLOW_IMG = assetUrl("./assets/levee-overflow.gif");
 const LEVEE_BREACH_IMG = assetUrl("./assets/levee-breach.gif");
 
+/* 4 張新生成文化與橋梁插畫 + 黑面琵鷺插畫 */
+const CULTURE_IMG = {
+  baiXiQian: assetUrl("./assets/bai-xi-qian.jpg"),
+  guardianLandmarks: assetUrl("./assets/guardian-landmarks.jpg"),
+  wangChuan: assetUrl("./assets/wang-chuan.jpg"),
+  zengwenBridges: assetUrl("./assets/zengwen-bridges.jpg"),
+  spoonbill: assetUrl("./assets/black-faced-spoonbill.jpg")
+};
+
+/* 題號對應專屬插畫（對齊 bank-40-5上.json，不改動題庫也能直接顯示） */
+const QUESTION_MEDIA_MAP = {
+  Q01: STAGE_GIF[1],
+  Q02: CULTURE_IMG.baiXiQian,
+  Q03: CULTURE_IMG.guardianLandmarks,
+  Q04: CULTURE_IMG.baiXiQian,
+  Q05: CULTURE_IMG.guardianLandmarks,
+  Q06: STAGE_GIF[2],
+  Q07: STAGE_GIF[3],
+  Q09: CULTURE_IMG.baiXiQian,
+  Q13: CULTURE_IMG.wangChuan,
+  Q14: CULTURE_IMG.wangChuan,
+  Q15: CULTURE_IMG.wangChuan,
+  Q17: STAGE_GIF[2],
+  Q20: CULTURE_IMG.wangChuan,
+  Q21: CULTURE_IMG.zengwenBridges,
+  Q22: CULTURE_IMG.zengwenBridges,
+  Q23: CULTURE_IMG.zengwenBridges,
+  Q26: CULTURE_IMG.zengwenBridges,
+  Q27: CULTURE_IMG.zengwenBridges,
+  Q29: CULTURE_IMG.zengwenBridges,
+  Q31: CULTURE_IMG.spoonbill,
+  Q32: CULTURE_IMG.spoonbill,
+  Q33: CULTURE_IMG.spoonbill,
+  Q34: CULTURE_IMG.spoonbill,
+  Q37: CULTURE_IMG.spoonbill
+};
+
+/* 繪本有聲書 6 幕（完整串接 4 張新圖 + 防線與濕地） */
 const STORY_CUTS = [
   {
     src: LEVEE_SAFE_IMG,
+    fallback: STAGE_GIF[4],
     audio: "./assets/audio/intro-0.mp3",
     text: "第 1 幕｜1938 築堤：曾文溪沿岸堤防築起，『青暝蛇』不再隨意改道。史料考據員翻開老地圖提醒大家：以前沒有堤防時，聚落只能跟著河階與水路討生活。",
     tts: "一九三八年，曾文溪沿岸的堤防終於築起，這條曾讓先民又敬又怕的青暝蛇，總算不再隨意改道。史料考據員翻開老地圖提醒大家：以前沒有堤防時，聚落只能跟著河階與水路討生活。"
   },
   {
-    src: LEVEE_ALERT_IMG,
+    src: CULTURE_IMG.baiXiQian,
+    fallback: LEVEE_SAFE_IMG,
     audio: "./assets/audio/intro-1.mp3",
-    text: "第 2 幕｜2026 豪雨突襲：泥流直撲河岸，防線穩固度掉到 50% 警戒線！水文觀測官緊盯水位變化，沙包指揮官喊出：『別慌，先看線索再疊沙包！』",
-    tts: "沒想到二零二六年連日豪雨狂瀉，泥流直撲河岸，防線穩固度掉到百分之五十警戒線！水文觀測官緊盯水位變化，沙包指揮官立刻喊出口號：別慌，先看線索再疊沙包！"
+    text: "第 2 幕｜拜溪墘文化：先民面對河道變遷，常在沒有大廟的河岸邊面向溪流祭拜祈安。一份簡單的供品，藏著人與河流相敬共處的智慧。",
+    tts: "先民面對河道變遷，常在沒有大廟的河岸邊面向溪流祭拜祈安。一份簡單的供品，藏著人與河流相敬共處的智慧。"
   },
   {
-    src: assetUrl("./assets/black-faced-spoonbill.jpg"),
-    fallback: STAGE_GIF[4],
+    src: CULTURE_IMG.guardianLandmarks,
+    fallback: STAGE_GIF[3],
     audio: "./assets/audio/intro-2.mp3",
-    text: "第 3 幕｜在地文化與濕地：黑琵生態大使看見出海口濕地正吸納洪水、護著候鳥；防線紀錄員對照拜溪墘與先民治水智慧，記下每一次跟注與刪去法搶答。",
-    tts: "危急時刻，黑琵生態大使看見出海口濕地正努力吸納洪水、護著候鳥；防線紀錄員則對照著拜溪墘與先民治水的智慧，把每一次跟注、每一次刪去法搶答都記在防線日誌上。"
+    text: "第 3 幕｜守護地標：溪畔老榕樹、公親寮劍獅與石象，陪伴居民走過無數次風雨，成為聚落入口最熟悉的辟邪與守護象徵。",
+    tts: "溪畔老榕樹、公親寮劍獅與石象，陪伴居民走過無數次風雨，成為聚落入口最熟悉的辟邪與守護象徵。"
   },
   {
-    src: STAGE_GIF[4],
+    src: CULTURE_IMG.wangChuan,
+    fallback: STAGE_GIF[2],
     audio: "./assets/audio/intro-3.mp3",
-    text: "第 4 幕｜守衛任務啟動：四組巡守隊準備好了嗎？答對補沙包、答錯開放他組講理由搶答；守住防線，讓曾文溪與家園一起平安度過這場考驗！",
-    tts: "四組巡守隊準備好了嗎？答對補沙包、答錯開放他組講理由搶答；守住防線，讓曾文溪與家園一起平安度過這場考驗！"
+    text: "第 4 幕｜王船醮與西港刈香：造船、遶境到送王『遊天河』，香醮合一串聯起流域村庄的情感，也把大家的祈願送上天際。",
+    tts: "造船、遶境到送王遊天河，香醮合一串聯起流域村庄的情感，也把大家的祈願送上天際。"
+  },
+  {
+    src: CULTURE_IMG.zengwenBridges,
+    fallback: STAGE_GIF[3],
+    audio: "./assets/audio/intro-4.mp3",
+    text: "第 5 幕｜三代鐵道橋演變：從日治橋墩、1953 鋼樑橋到 2013 高架橋，每一代橋梁都見證了工程技術與防洪需求的演進。",
+    tts: "從日治橋墩、一九五三鋼樑橋到二零一三高架橋，每一代橋梁都見證了工程技術與防洪需求的演進。"
+  },
+  {
+    src: LEVEE_ALERT_IMG,
+    fallback: CULTURE_IMG.spoonbill,
+    audio: "./assets/audio/intro-5.mp3",
+    text: "第 6 幕｜2026 豪雨守衛啟動：泥流直撲河岸，防線穩固度掉到 50%！四組巡守隊準備好了嗎？答對補沙包，守護曾文溪與濕地家園！",
+    tts: "沒想到二零二六年豪雨突襲，防線穩固度掉到百分之五十！四組巡守隊準備好了嗎？答對補沙包，一起守護曾文溪與濕地家園！"
   }
 ];
 
@@ -463,8 +523,8 @@ const FALLBACK_BANK = {
   meta: { title: "內建備援題庫" },
   questions: [
     { id: "Q01", stage: 1, type: "tf", timeSec: 25, subjects: ["自然"], question: "壺穴是由水流帶動砂石旋轉磨蝕形成的嗎？", scaffold: "砂石＋旋轉磨蝕。", options: ["是，砂石旋轉磨蝕形成", "否，完全是泥沙堆積形成"], answer: 0, explain: "流水漩渦帶動砂石磨蝕形成壺穴。" },
-    { id: "Q02", stage: 2, type: "order", timeSec: 30, subjects: ["社會"], question: "請依時間先後排列：縱貫線通車、1938 堤防築起、現代豪雨警戒", items: ["縱貫線通車", "1938 堤防築起", "現代豪雨警戒"], answer: [0, 1, 2], explain: "1908 縱貫線 → 1938 堤防 → 2026 豪雨警戒。" },
-    { id: "Q03", stage: 3, type: "mcq", timeSec: 25, subjects: ["自然"], question: "河階地形常見的上下關係是？", scaffold: "老高新低。", options: ["高處較老、低處較新", "高處較新、低處較老", "上下一樣老"], answer: 0, explain: "河流下切後，較高階地形成較早。" }
+    { id: "Q02", stage: 1, type: "mcq", timeSec: 20, subjects: ["社會", "國語"], question: "曾文溪「拜溪墘」文化最顯著的特徵是什麼？", scaffold: "面向溪流、不一定有大廟。", options: ["無固定廟宇，面向溪流祭拜", "只在除夕夜封溪禁航", "只由官員代表祭祀", "必須在高山山頂舉行"], answer: 0, explain: "拜溪墘反映先民面對河道變遷，直接向水邊祈求平安。" },
+    { id: "Q22", stage: 3, type: "order", timeSec: 30, subjects: ["社會", "自然"], question: "曾文溪鐵道橋演變依年代先後排序為何？", items: ["第一代（日治時期橋墩遺跡）", "第二代（1953 年前後鋼樑／鐵桶橋）", "第三代（2013 年前後高架橋）"], answer: [0, 1, 2], explain: "隨工程技術與防洪需求演進，橋梁結構逐步升級。" }
   ]
 };
 
@@ -581,7 +641,7 @@ async function loadBank(url) {
     if (!list.length) list = FALLBACK_BANK.questions;
     if ($("shuffleQChk")?.checked) list = shuffleArray(list);
     questions = list.map(normalizeQuestion);
-    $("sourceStatus").textContent = `已載入：${label}（${questions.length} 題・已套用洗牌設定）`;
+    $("sourceStatus").textContent = `已載入：${label}（${questions.length} 題・已套用洗牌與文化插畫對齊）`;
   } catch (_) {
     questions = FALLBACK_BANK.questions.map(normalizeQuestion);
     $("sourceStatus").textContent = "目前使用內建備援題庫（可從教師控制台匯入 JSON）";
@@ -663,15 +723,15 @@ function triggerFeedbackFX(type) {
   }
 }
 
-/* 題目若有 media 欄位優先顯示，缺圖再退回階段/防線備援（無雨絲） */
+/* 優先順序：題目 JSON 的 media > QUESTION_MEDIA_MAP[q.id] > 防線狀態圖 > 階段 GIF > basin.gif */
 function syncStageVisual(q) {
   const frame = $("stageFrame"), img = $("storyImg");
   const fallbackGif = STAGE_GIF[q?.stage] || assetUrl("./assets/basin.gif");
   const isAlert = defense <= 45 || Boolean(currentFate?.storm);
   const stateImg = defense <= 15 ? LEVEE_BREACH_IMG : defense <= 30 ? LEVEE_OVERFLOW_IMG : isAlert ? LEVEE_ALERT_IMG : defense >= 70 ? LEVEE_SAFE_IMG : fallbackGif;
-  const qMedia = q?.media ? assetUrl(q.media) : null;
+  const qMedia = q?.media ? assetUrl(q.media) : (q?.id ? QUESTION_MEDIA_MAP[q.id] : null);
   frame.classList.toggle("alert-mode", isAlert);
-  setImgWithChain(img, [qMedia, stateImg, fallbackGif, assetUrl("./assets/basin.gif")]);
+  setImgWithChain(img, [qMedia, stateImg, fallbackGif, STAGE_GIF[4]]);
 }
 
 function setDefense(v) {
@@ -928,7 +988,7 @@ function speakTts(text) {
 function setStoryCut(idx) {
   storyCutIdx = idx % STORY_CUTS.length;
   const cut = STORY_CUTS[storyCutIdx];
-  setImgWithChain($("storyCutImg"), [cut.src, cut.fallback, STAGE_GIF[4], assetUrl("./assets/basin.gif")]);
+  setImgWithChain($("storyCutImg"), [cut.src, cut.fallback, STAGE_GIF[4]]);
   $("storyCutText").textContent = cut.text;
 }
 function startStoryAuto() {
