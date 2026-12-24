@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>曾文溪防線守衛戰｜整合 v2.1（雙欄一頁式・換題抽卡押注）</title>
+<title>曾文溪防線守衛戰｜整合 v2.2（雙欄一頁式・故事分鏡・換題抽卡押注）</title>
 <style>
   :root {
     --sky-top: #cbeafe; --sky-bot: #eef9f2; --ink: #1e293b; --ink-soft: #475569;
@@ -55,7 +55,18 @@
 
   .battle-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 12px; align-items: stretch; min-height: 70vh; }
   .left-stage { background: linear-gradient(180deg, #e8f5fd, #fdf8e7); border: 2.5px solid #7dd3fc; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-  .stage-img { width: 100%; flex: 1; min-height: 240px; max-height: 360px; object-fit: cover; border-radius: 12px; border: 3px solid #fff; cursor: zoom-in; }
+  .stage-frame { position: relative; flex: 1; min-height: 240px; max-height: 360px; border-radius: 12px; border: 3px solid #fff; overflow: hidden; cursor: zoom-in; background: #dbeafe; }
+  .stage-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s ease, filter .4s ease; }
+  .stage-frame.alert-mode { border-color: #f59e0b; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25); }
+  .stage-frame.alert-mode .stage-img { transform: scale(1.03); filter: contrast(1.04) saturate(1.08); }
+  .rain-overlay {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s ease;
+    background-image: repeating-linear-gradient(108deg, rgba(255,255,255,0) 0 18px, rgba(224,242,254,0.45) 18px 20px);
+    background-size: 140px 140px;
+  }
+  .stage-frame.rain-on .rain-overlay, .story-stage.rain-on .rain-overlay { opacity: 1; animation: rainDrift 0.55s linear infinite; }
+  @keyframes rainDrift { from { background-position: 0 0; } to { background-position: -70px 140px; } }
+
   .q-title { font-size: 22px; font-weight: 900; line-height: 1.35; margin: 0; }
   .fate-banner { background: #fef3c7; border: 2px solid #d97706; color: #78350f; border-radius: 10px; padding: 6px 10px; font-size: 14px; font-weight: 900; }
 
@@ -85,6 +96,9 @@
   .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,.74); display: none; align-items: center; justify-content: center; z-index: 100; padding: 14px; }
   .modal-bg.open { display: flex; }
   .modal-card { background: var(--paper); border: 4px solid var(--river-deep); border-radius: 20px; padding: 20px 24px; width: 94%; max-width: 820px; max-height: 90vh; overflow-y: auto; }
+  .story-stage { position: relative; border-radius: 14px; overflow: hidden; border: 3px solid #7dd3fc; height: 270px; margin: 10px 0; background: #dbeafe; }
+  .story-stage img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .45s ease, transform 3.5s ease; }
+  .story-caption-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--cream); border: 2px solid #e5b75a; border-radius: 12px; padding: 8px 12px; font-weight: 800; }
   .role-guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 12px 0; }
   .role-guide-item { background: var(--cream); border: 2px solid #e5b75a; border-radius: 12px; padding: 10px; font-size: 13px; font-weight: 800; }
   .score-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px; margin-top: 10px; }
@@ -98,7 +112,7 @@
 </head>
 <body>
 <header>
-  <div class="brand">🌊 曾文溪防線守衛戰 <span style="font-size:12px;background:var(--sun);color:#3d2c05;padding:2px 8px;border-radius:999px;">整合 v2.1</span></div>
+  <div class="brand">🌊 曾文溪防線守衛戰 <span style="font-size:12px;background:var(--sun);color:#3d2c05;padding:2px 8px;border-radius:999px;">整合 v2.2</span></div>
   <div class="top-btns">
     <button class="pill-btn" onclick="openStoryModal()">🎬 故事與角色</button>
     <button class="pill-btn" onclick="openCheatModal()">📖 地形小抄</button>
@@ -139,7 +153,10 @@
       <div class="left-stage">
         <div class="fate-banner" id="fateBanner">🎲 本題機會／命運：待抽卡</div>
         <h2 class="q-title" id="qText">題目載入中...</h2>
-        <img class="stage-img" id="storyImg" src="./assets/basin.gif" alt="流域示意圖" onclick="openCheatModal()" />
+        <div class="stage-frame" id="stageFrame" onclick="openCheatModal()">
+          <img class="stage-img" id="storyImg" src="./assets/basin.gif" alt="流域示意圖" />
+          <div class="rain-overlay"></div>
+        </div>
         <div style="font-size:13px;font-weight:800;color:var(--ink-soft);" id="storyCaption">點擊圖片可開地形小抄</div>
       </div>
 
@@ -197,7 +214,18 @@
 <div class="modal-bg" id="storyModal">
   <div class="modal-card">
     <h2 style="margin:0 0 6px;">🎬 1938 堤防史與 5 角色任務</h2>
-    <p style="margin:0 0 8px;font-weight:800;color:var(--ink-soft);">1938 年起曾文溪堤防逐步築起，2026 豪雨使防線降至 50%。每題輪轉角色，全班協作守住防線。</p>
+    <div class="story-stage" id="storyStage">
+      <img id="storyCutImg" src="./assets/levee-safe.jpg" alt="故事分鏡" />
+      <div class="rain-overlay"></div>
+    </div>
+    <div class="story-caption-bar">
+      <span id="storyCutText">第 1 幕（1938 穩固）：堤防逐步築起，村落與農田安穩運作。</span>
+      <div style="display:flex;gap:6px;">
+        <button class="pill-btn" onclick="setStoryCut(0)">1938 穩固</button>
+        <button class="pill-btn warn" onclick="setStoryCut(1)">2026 豪雨</button>
+        <button class="pill-btn" id="storyPlayBtn" onclick="toggleStoryAuto()">⏸️ 暫停輪播</button>
+      </div>
+    </div>
     <div class="role-guide-grid">
       <div class="role-guide-item">💧 水文觀測官<br>看水位、流速與地形線索</div>
       <div class="role-guide-item">📜 史料考據員<br>對照年代、堤防與聚落脈絡</div>
@@ -259,13 +287,19 @@
 
 <script>
 const ROLES = ["水文觀測官", "史料考據員", "沙包指揮官", "防線紀錄員", "黑琵生態大使"];
-const STORAGE_KEY = "zengwen_integrated_v2_1";
+const STORAGE_KEY = "zengwen_integrated_v2_2";
 const STAGE_GIF = { 1: "./assets/pothole.gif", 2: "./assets/meander.gif", 3: "./assets/terrace.gif", 4: "./assets/basin.gif" };
+const LEVEE_SAFE_IMG = "./assets/levee-safe.jpg";
+const LEVEE_ALERT_IMG = "./assets/levee-alert.jpg";
+const STORY_CUTS = [
+  { src: LEVEE_SAFE_IMG, rain: false, text: "第 1 幕（1938 穩固）：堤防逐步築起，村落與農田安穩運作。" },
+  { src: LEVEE_ALERT_IMG, rain: true, text: "第 2 幕（2026 豪雨）：水位逼近堤頂，巡守隊與沙包防線全面警戒！" }
+];
 const FATE_DECK = [
   { id: "F01", type: "機會", name: "上游清淤順流", desc: "本題答對防線額外 +4%！", deltaDef: 4, bonusScore: 0, timeMod: 0 },
   { id: "F02", type: "機會", name: "巡守隊士氣高昂", desc: "主答組答對額外 +1 分！", deltaDef: 0, bonusScore: 1, timeMod: 0 },
   { id: "F03", type: "機會", name: "濕地海綿緩衝", desc: "若本題答錯，防線少扣 5%（改扣 15%）！", deltaDef: 0, bonusScore: 0, shield: 5 },
-  { id: "F04", type: "命運", name: "午後對流急襲", desc: "本題作答時間 -4 秒，考驗默契！", deltaDef: 0, bonusScore: 0, timeMod: -4 },
+  { id: "F04", type: "命運", name: "午後對流急襲", desc: "本題作答時間 -4 秒，考驗默契！", deltaDef: 0, bonusScore: 0, timeMod: -4, rain: true },
   { id: "F05", type: "命運", name: "漂流木卡涵洞", desc: "本題若答錯，防線額外再扣 5%！", deltaDef: 0, bonusScore: 0, extraPenalty: 5 },
   { id: "F06", type: "機會", name: "地方耆老口述", desc: "抽中提示卡：可免費開一次鷹架看線索。", deltaDef: 0, bonusScore: 0, freeHint: true },
   { id: "F07", type: "命運", name: "潮汐頂託警戒", desc: "本題跟注贏 +2 / 輸 -1，風險與報酬並存。", deltaDef: 0, bonusScore: 0, betWin: 2 },
@@ -273,8 +307,8 @@ const FATE_DECK = [
   { id: "F09", type: "機會", name: "曾文水庫調節放水", desc: "提前騰出庫容：本題答對防線額外 +5%！", deltaDef: 5, bonusScore: 0, timeMod: 0 },
   { id: "F10", type: "機會", name: "社區沙包接力", desc: "里民支援前線：主答組答對額外 +2 分！", deltaDef: 0, bonusScore: 2, timeMod: 0 },
   { id: "F11", type: "機會", name: "紅樹林護岸穩固", desc: "根系抓土減刷：若本題答錯，防線少扣 8%（改扣 12%）！", deltaDef: 0, bonusScore: 0, shield: 8 },
-  { id: "F12", type: "命運", name: "西南氣流強降雨", desc: "雨勢驟增：本題作答時間 -6 秒！", deltaDef: 0, bonusScore: 0, timeMod: -6 },
-  { id: "F13", type: "命運", name: "堤防滲水警戒", desc: "管湧風險升溫：若本題答錯，防線額外再扣 8%！", deltaDef: 0, bonusScore: 0, extraPenalty: 8 },
+  { id: "F12", type: "命運", name: "西南氣流強降雨", desc: "雨勢驟增：本題作答時間 -6 秒！", deltaDef: 0, bonusScore: 0, timeMod: -6, rain: true },
+  { id: "F13", type: "命運", name: "堤防滲水警戒", desc: "管湧風險升溫：若本題答錯，防線額外再扣 8%！", deltaDef: 0, bonusScore: 0, extraPenalty: 8, rain: true },
   { id: "F14", type: "命運", name: "搶灘逆風加碼", desc: "高風險押注：本題跟注贏 +3 / 輸 -1！", deltaDef: 0, bonusScore: 0, betWin: 3 }
 ];
 const FALLBACK_BANK = {
@@ -291,6 +325,7 @@ let defense = 50, combo = 0, rescueLeft = 3, activeGroup = 0, roleShift = 0;
 let groups = [[],[],[],[]], groupScores = [0,0,0,0], betsArmed = [false,false,false,false];
 let seatScores = {}, totalStudents = 24, answered = false, stealUsed = false, orderPicked = [];
 let timerId = null, timeLeft = 20, timerPaused = false;
+let storyCutIdx = 0, storyTimer = null, storyAuto = true;
 let soundOn = true, bgmOn = true, audioCtx = null, bgmTimer = null, bgmNote = 0;
 const MELODY = [392, 440, 494, 440, 330, 392, 330, 294];
 const BASS = [196, 196, 165, 165, 147, 147, 196, 196];
@@ -366,11 +401,35 @@ function showToast(msg, ok = false) {
   showToast._t = setTimeout(() => el.classList.remove("show"), 3000);
 }
 
+function syncStageVisual(q) {
+  const frame = $("stageFrame");
+  const img = $("storyImg");
+  const fallbackGif = STAGE_GIF[q?.stage] || "./assets/basin.gif";
+  const isAlert = defense <= 45 || Boolean(currentFate?.rain);
+  const preferredSrc = isAlert ? LEVEE_ALERT_IMG : (defense >= 70 ? LEVEE_SAFE_IMG : fallbackGif);
+
+  frame.classList.toggle("alert-mode", isAlert);
+  frame.classList.toggle("rain-on", Boolean(currentFate?.rain) || defense <= 30);
+
+  img.onerror = () => {
+    if (img.dataset.triedFallback !== "1") {
+      img.dataset.triedFallback = "1";
+      img.src = fallbackGif;
+    }
+  };
+  img.dataset.triedFallback = "0";
+  img.src = preferredSrc;
+  $("storyCaption").textContent = isAlert
+    ? "⚠️ 豪雨警戒氛圍啟動（缺圖時自動回退關卡 GIF）｜點擊開地形小抄"
+    : "點擊圖片可開地形小抄";
+}
+
 function setDefense(v) {
   defense = Math.max(0, Math.min(100, v));
   $("waterBar").style.width = defense + "%";
   $("defenseText").textContent = `🛡️ 防線 ${defense}%`;
   $("defenseBox").classList.toggle("danger", defense <= 25);
+  if (questions[qIdx]) syncStageVisual(questions[qIdx]);
 }
 
 function drawFateCard() {
@@ -429,7 +488,7 @@ function renderQuestion() {
   $("comboText").textContent = `✨ 連擊 ${combo}`;
   $("metaTags").textContent = `${(q.subjects||[]).join("・")}｜${q.type === "order" ? "排序題（依序點選）" : "選擇/是非"}`;
   $("qText").textContent = q.question;
-  $("storyImg").src = STAGE_GIF[q.stage] || "./assets/basin.gif";
+  syncStageVisual(q);
   $("feedbackRow").classList.remove("show");
   $("stealBar").style.display = "none";
   $("resumeBtn").style.display = "none";
@@ -553,7 +612,33 @@ function useRescue() {
   showToast(`已停表（剩 ${rescueLeft} 次）｜提示：${questions[qIdx]?.scaffold || "看地形線索"}`, true);
 }
 function resumeTimer() { timerPaused = false; $("resumeBtn").style.display = "none"; $("timerState").textContent = "倒數中"; }
-function openStoryModal() { $("storyModal").classList.add("open"); }
+
+function setStoryCut(idx) {
+  storyCutIdx = idx % STORY_CUTS.length;
+  const cut = STORY_CUTS[storyCutIdx];
+  const img = $("storyCutImg");
+  img.onerror = () => { img.src = STAGE_GIF[storyCutIdx === 0 ? 3 : 4] || "./assets/basin.gif"; };
+  img.src = cut.src;
+  $("storyStage").classList.toggle("rain-on", cut.rain);
+  $("storyCutText").textContent = cut.text;
+}
+function startStoryAuto() {
+  clearInterval(storyTimer);
+  if (!storyAuto) return;
+  storyTimer = setInterval(() => setStoryCut(storyCutIdx + 1), 3600);
+}
+function toggleStoryAuto() {
+  storyAuto = !storyAuto;
+  $("storyPlayBtn").textContent = storyAuto ? "⏸️ 暫停輪播" : "▶️ 自動輪播";
+  storyAuto ? startStoryAuto() : clearInterval(storyTimer);
+}
+function openStoryModal() {
+  setStoryCut(0);
+  storyAuto = true;
+  $("storyPlayBtn").textContent = "⏸️ 暫停輪播";
+  startStoryAuto();
+  $("storyModal").classList.add("open");
+}
 function openCheatModal() { timerPaused = true; $("cheatModal").classList.add("open"); }
 function openTeacherModal() { timerPaused = true; $("teacherModal").classList.add("open"); }
 function openScoreModal() {
@@ -574,7 +659,11 @@ function exportScoresCsv() {
   a.click();
   URL.revokeObjectURL(a.href);
 }
-function closeModal(id) { $(id).classList.remove("open"); if (!answered) timerPaused = false; }
+function closeModal(id) {
+  $(id).classList.remove("open");
+  if (id === "storyModal") clearInterval(storyTimer);
+  if (!answered) timerPaused = false;
+}
 
 $("bankSelect").onchange = (e) => loadBank(e.target.value);
 $("jsonFileInput").onchange = async (e) => {
