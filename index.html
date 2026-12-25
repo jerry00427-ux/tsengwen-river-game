@@ -918,8 +918,9 @@ function triggerFeedbackFX(type) {
 
 function resolveQuestionMedia(q) {
   if (!q) return STAGE_GIF[4];
-  if (q.media) return assetUrl(q.media);
+  // 讓 manifest.json 覆蓋的 QUESTION_MEDIA_MAP 優先於題庫寫死的 q.media
   if (q.id && QUESTION_MEDIA_MAP[q.id]) return QUESTION_MEDIA_MAP[q.id];
+  if (q.media) return assetUrl(q.media);
   const txt = (q.question || "") + (q.explain || "");
   if (txt.includes("壺穴")) return STAGE_GIF[1];
   if (txt.includes("曲流") || txt.includes("凹岸") || txt.includes("凸岸")) return STAGE_GIF[2];
@@ -1438,6 +1439,13 @@ initSeats();
 loadTtsConfig();
 shuffleGroups();
 async function loadAssetManifest() {
+  const roleKeyMap = {
+    hydro: "水文觀測官",
+    history: "史料考據員",
+    cmd: "沙包指揮官",
+    log: "防線紀錄員",
+    eco: "黑琵生態大使"
+  };
   try {
     const r = await fetch(assetUrl("./assets/manifest.json"), { cache: "no-store" });
     if (!r.ok) return;
@@ -1452,6 +1460,12 @@ async function loadAssetManifest() {
         if (STORY_CUTS[idx] && sc.src) STORY_CUTS[idx].src = assetUrl(sc.src);
         if (STORY_CUTS[idx] && sc.fallback) STORY_CUTS[idx].fallback = assetUrl(sc.fallback);
       });
+    }
+    if (m.rolePortraits && typeof m.rolePortraits === "object") {
+      for (const [k, path] of Object.entries(m.rolePortraits)) {
+        const roleName = roleKeyMap[k] || k;
+        if (path) ROLE_PORTRAITS[roleName] = assetUrl(path);
+      }
     }
   } catch (_) {}
 }
