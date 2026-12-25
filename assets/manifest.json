@@ -1,0 +1,26 @@
+{
+  "questionMedia": {
+    "Q01": "./assets/bai-xi-qian.jpg",
+    "Q13": "./assets/wang-chuan.jpg",
+    "Q21": "./assets/pothole.gif",
+    "Q31": "./assets/black-faced-spoonbill.jpg"
+  },
+  "storyCuts": [
+    {
+      "src": "./assets/bai-xi-qian.jpg",
+      "fallback": "./assets/guardian-landmarks.jpg"
+    },
+    {
+      "src": "./assets/wang-chuan.jpg",
+      "fallback": "./assets/zengwen-bridges.jpg"
+    },
+    {
+      "src": "./assets/levee-alert.jpg",
+      "fallback": "./assets/levee-overflow.gif"
+    },
+    {
+      "src": "./assets/black-faced-spoonbill.jpg",
+      "fallback": "./assets/basin.gif"
+    }
+  ]
+}
