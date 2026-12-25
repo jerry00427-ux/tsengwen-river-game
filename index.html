@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>曾文溪防線守衛戰｜v2.9 繪本插畫團整合版</title>
+<title>曾文溪防線守衛戰｜v3.0 整合版（彈性抽題＋繪本插畫團）</title>
 <style>
   :root {
     --bg-paper: #F6F1E3;
@@ -59,18 +59,19 @@
 
   .setup-hero { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; border-bottom: 2px solid #E2E8F0; padding-bottom: 12px; }
   .setup-hero h2 { margin: 0; font-size: 28px; color: var(--river-deep); }
+  .mode-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; background: #E8F5FD; border: 2px solid #7DD3FC; border-radius: 14px; padding: 10px 14px; font-weight: 900; font-size: 16px; }
   .manual-roster { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
   .roster-box { background: var(--bg-cream); border: 2px solid #CBD5E1; border-radius: 14px; padding: 10px 12px; display: flex; gap: 8px; align-items: center; }
   .roster-box label { font-weight: 900; font-size: 16px; white-space: nowrap; color: var(--river-deep); }
   .roster-box input { flex: 1; cursor: text; font-size: 16px; }
-  .setup-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; min-height: 52vh; }
+  .setup-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; min-height: 48vh; }
   .setup-card { background: var(--bg-cream); border: 3px solid #7DD3FC; border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
   .setup-card-title { font-size: 26px; font-weight: 900; color: var(--river-deep); display: flex; justify-content: space-between; border-bottom: 2px dashed #BAE6FD; padding-bottom: 8px; }
   .role-list-grid { display: flex; flex-wrap: wrap; gap: 10px; }
   .role-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 20px; font-weight: 900; padding: 7px 13px; border-radius: 14px; background: #fff; border: 2.5px solid #93C5FD; }
   .role-pill .seat-num { background: var(--river-deep); color: #fff; padding: 2px 9px; border-radius: 8px; font-size: 18px; }
 
-  .hud-strip { display: grid; grid-template-columns: 1.2fr 1.15fr 0.9fr 1.15fr; gap: 10px; }
+  .hud-strip { display: grid; grid-template-columns: 1.2fr 1.15fr 1.05fr 1.15fr; gap: 10px; }
   .hud-box { background: var(--card); border: 3px solid #93C5FD; border-radius: 16px; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 20px; font-weight: 900; box-shadow: var(--shadow); gap: 8px; transition: all 0.2s ease; }
   .hud-box.danger { border-color: var(--coral-deep); background: #FFF1F2; color: var(--coral-deep); }
   .hud-box.paused { border-color: var(--sun-deep); background: #FEF9C3; color: #713F12; }
@@ -190,11 +191,12 @@
 <header>
   <div class="brand">
     <span>🌊 曾文溪防線守衛戰</span>
-    <span class="brand-tag">v2.9 繪本插畫團整合版</span>
+    <span class="brand-tag">v3.0 整合版（彈性抽題）</span>
   </div>
   <div class="top-btns">
-    <button type="button" class="pill-btn" onclick="openStoryModal(false)">🎬 繪本故事</button>
+    <button type="button" class="pill-btn" onclick="openStoryModal('story', 0, false)">🎬 繪本故事</button>
     <button type="button" class="pill-btn" onclick="openCheatModal()">📖 地形小抄</button>
+    <button type="button" class="pill-btn" id="ttsBackupBtn" onclick="toggleTtsBackup()">🗣️ 台語備援：關</button>
     <button type="button" class="pill-btn sun" onclick="openScoreModal()">🏆 積分榜</button>
     <button type="button" class="pill-btn warn" onclick="openTeacherModal()">⚙️ 教師控制台</button>
     <button type="button" class="pill-btn active-bgm" id="bgmBtn" onclick="toggleBgm()">🎵 雙軌小品 開</button>
@@ -219,6 +221,15 @@
         <button type="button" class="pill-btn sun" style="font-size:21px;padding:9px 24px;" onclick="startGuardFlow()">🚀 開始守衛</button>
       </div>
     </div>
+    <div class="mode-bar">
+      <span>🎯 抽題模式：</span>
+      <select id="modeSelect" aria-label="抽題模式">
+        <option value="sprint">短版彈性抽題（每幕 3～5 題隨機）</option>
+        <option value="full">完整版（40 題・分關卡洗牌）</option>
+      </select>
+      <button type="button" class="pill-btn" onclick="rebuildDeckFromMaster(true)">🔄 重新抽題</button>
+      <span id="deckAuditTag" style="color:var(--river-deep);">抽題檢核：-</span>
+    </div>
     <div class="manual-roster">
       <div class="roster-box"><label>第 1 組座號</label><input type="text" id="roster0" placeholder="例：1,5,9,13,17,21" /></div>
       <div class="roster-box"><label>第 2 組座號</label><input type="text" id="roster1" placeholder="例：2,6,10,14,18,22" /></div>
@@ -238,7 +249,7 @@
           <span style="font-size:14px;" id="timerState">待命</span>
         </div>
       </div>
-      <div class="hud-box"><span id="comboText">✨ 連擊 0</span><span style="font-size:16px;" id="progressText">1/40</span></div>
+      <div class="hud-box"><span id="comboText">✨ 連擊 0</span><span style="font-size:15px;" id="progressText">1/40</span><span style="font-size:12px;color:var(--ink-soft);" id="hudAudit"></span></div>
       <div class="hud-box" id="turnBox">
         <span id="turnText">🎤 主答：第 1 組</span>
         <button type="button" class="pill-btn warn" style="font-size:16px;padding:4px 12px;" id="rescueBtn" onclick="useRescue()">🃏 停表 (3)</button>
@@ -312,16 +323,16 @@
   </div>
 </div>
 
-<!-- 繪本有聲書 4 幕完整故事彈窗 -->
+<!-- 繪本有聲書 4 幕開場 / 換幕 1 行短過場共用彈窗 -->
 <div class="modal-bg" id="storyModal">
   <div class="modal-card fullscreen">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-      <h2 style="margin:0;font-size:30px;color:var(--river-deep);">🎬 曾文溪五人插畫團與青暝蛇交響曲</h2>
+      <h2 style="margin:0;font-size:30px;color:var(--river-deep);" id="storyModalTitle">🎬 曾文溪五人插畫團與青暝蛇交響曲</h2>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button type="button" class="pill-btn sun" id="narrationBtn" onclick="playStoryNarration()">🎙️ 播放本幕語音</button>
         <button type="button" class="pill-btn" onclick="stopStoryNarration()">⏹ 停止語音</button>
         <button type="button" class="pill-btn active-bgm" id="storyStartBtn" onclick="finishStoryAndStart()" style="display:none;">看完了，開始守衛 ➡️</button>
-        <button type="button" class="pill-btn" onclick="closeModal('storyModal')">關閉 ✖</button>
+        <button type="button" class="pill-btn" id="storyCloseBtn" onclick="closeModal('storyModal')">略過／關閉 ✖</button>
       </div>
     </div>
     <div class="story-stage" id="storyStage">
@@ -329,15 +340,18 @@
     </div>
     <div class="story-caption-bar">
       <span id="storyCutText" style="flex:1;min-width:260px;"></span>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;" id="storyNavBtns">
         <button type="button" class="pill-btn" style="font-size:15px;" onclick="setStoryCut(0)">1. 拜溪墘約定</button>
         <button type="button" class="pill-btn" style="font-size:15px;" onclick="setStoryCut(1)">2. 王船庇護</button>
         <button type="button" class="pill-btn" style="font-size:15px;" onclick="setStoryCut(2)">3. 泥怪跟注</button>
         <button type="button" class="pill-btn warn" style="font-size:15px;" onclick="setStoryCut(3)">4. 濕地沙包</button>
         <button type="button" class="pill-btn" style="font-size:15px;" id="storyPlayBtn" onclick="toggleStoryAuto()">⏸️ 暫停翻頁</button>
       </div>
+      <div style="display:none;" id="transitionNavBtns">
+        <button type="button" class="pill-btn sun" style="font-size:20px;padding:8px 22px;" onclick="confirmTransitionAndContinue()">▶️ 開始本幕</button>
+      </div>
     </div>
-    <div class="role-guide-grid">
+    <div class="role-guide-grid" id="roleGuideGrid">
       <div class="role-guide-item"><div class="r-name">💧 水文觀測官</div><div class="r-desc">蛙鏡精靈・盯水位警報</div></div>
       <div class="role-guide-item"><div class="r-name">📜 史料考據員</div><div class="r-desc">貓頭鷹・翻老地圖線索</div></div>
       <div class="role-guide-item"><div class="r-name">🧱 沙包指揮官</div><div class="r-desc">狗隊長・喊跟注與拍板</div></div>
@@ -412,6 +426,7 @@
         <option value="./questions/bank-20-sprint.json">20 題衝刺篩選版（useIds）</option>
       </select>
       <label class="pill-btn warn">匯入 JSON <input type="file" id="jsonFileInput" accept=".json" hidden /></label>
+      <label style="font-weight:900;"><input type="checkbox" id="elasticModeChk" checked /> 短版每幕 3～5 題彈性抽題</label>
       <label style="font-weight:900;"><input type="checkbox" id="chapterShuffleChk" checked /> 分關卡洗牌（避免失焦）</label>
       <label style="font-weight:900;"><input type="checkbox" id="shuffleOptChk" checked /> 選項洗牌</label>
       <button type="button" class="pill-btn" onclick="setDefense(defense + 10)">防線 +10%</button>
@@ -423,8 +438,8 @@
 
 <script>
 const CONFIG = {
-  assetVer: "20261225v9",
-  storageKey: "zengwen_integrated_v2_9",
+  assetVer: "20261225v10",
+  storageKey: "zengwen_integrated_v3_0",
   startDefense: 50,
   correctGain: 8,
   wrongPenalty: 20,
@@ -433,7 +448,14 @@ const CONFIG = {
   maxSinglePenalty: 35,
   breachRescueFill: 45,
   passThreshold: 70,
-  roles: ["水文觀測官", "史料考據員", "沙包指揮官", "防線紀錄員", "黑琵生態大使"]
+  elasticRange: { min: 3, max: 5 },
+  stages: [1, 2, 3, 4],
+  roles: ["水文觀測官", "史料考據員", "沙包指揮官", "防線紀錄員", "黑琵生態大使"],
+  tts: {
+    enabled: false,
+    backupOnly: true,
+    preferNan: true
+  }
 };
 const assetUrl = (p) => `${p}?v=${CONFIG.assetVer}`;
 
@@ -468,27 +490,39 @@ const QUESTION_MEDIA_MAP = {
 
 const STORY_CUTS = [
   {
+    stage: 1,
+    title: "第 1 幕・拜溪墘約定",
     src: assetUrl("./assets/story-cast-band.jpg"),
-    fallback: LEVEE_SAFE_IMG,
+    fallback: CULTURE_IMG.baiXiQian,
     audio: "./assets/audio/intro-0.mp3",
+    line: "先民面向曾文溪祭拜，祈求水流順暢、人船平安。",
     text: "第 1 幕｜拜溪墘約定（1938 築堤）：貓頭鷹翻老地圖、蛙鏡精靈盯水位。防線 50% 起算，答對 +8%、答錯 -20%、超時 -10%。"
   },
   {
+    stage: 2,
+    title: "第 2 幕・王船庇護與鐵橋接力",
     src: assetUrl("./assets/story-wang-chuan-ark.jpg"),
     fallback: CULTURE_IMG.wangChuan,
     audio: "./assets/audio/intro-1.mp3",
+    line: "航行黑水溝與迎王送煞，凝聚聚落互助的記憶。",
     text: "第 2 幕｜王船庇護與鐵橋接力：王船帆與鼓聲穩住渡河隊形，交棒三代鐵道橋；搶答採老師拍板，HUD 亮「⚡搶答權」。"
   },
   {
+    stage: 3,
+    title: "第 3 幕・泥怪偷襲與跟注考驗",
     src: LEVEE_ALERT_IMG,
     fallback: LEVEE_ALERT_JPG,
     audio: "./assets/audio/intro-2.mp3",
+    line: "從舊堤到現代防線，每一次加固都在替聚落爭取時間。",
     text: "第 3 幕｜泥怪偷襲與跟注考驗：抽到高風險事件卡強制過場先跟注——贏加碼，輸額外扣防線 10%（單題上限 -35%）。"
   },
   {
+    stage: 4,
+    title: "第 4 幕・濕地護身符與備用沙包",
     src: CULTURE_IMG.spoonbill,
     fallback: LEVEE_OVERFLOW_IMG,
     audio: "./assets/audio/intro-3.mp3",
+    line: "河口濕地吸納洪峰，也留住黑面琵鷺的棲息地。",
     text: "第 4 幕｜濕地護身符與備用沙包：候鳥旅伴守住河口；首次 0% 回補至 45%，再歸零即 Game Over！"
   }
 ];
@@ -506,15 +540,17 @@ const FATE_DECK = [
 const FALLBACK_BANK = {
   meta: { title: "內建備援題庫" },
   questions: [
-    { id: "Q01", stage: 1, type: "tf", timeSec: 25, subjects: ["自然"], question: "壺穴是由水流帶動砂石旋轉磨蝕形成的嗎？", scaffold: "砂石＋旋轉磨蝕。", options: ["是，砂石旋轉磨蝕形成", "否，完全是泥沙堆積形成"], answer: 0, explain: "流水漩渦帶動砂石磨蝕形成壺穴。" },
-    { id: "Q02", stage: 1, type: "mcq", timeSec: 20, subjects: ["社會", "國語"], question: "曾文溪「拜溪墘」文化最顯著的特徵是什麼？", scaffold: "面向溪流、無固定大廟。", options: ["無固定廟宇，面向溪流祭拜", "只在除夕夜封溪禁航", "只由官員代表祭祀", "必須在高山山頂舉行"], answer: 0, explain: "拜溪墘反映先民直接向水邊祈求平安。" },
-    { id: "Q17", stage: 3, type: "order", timeSec: 30, subjects: ["社會", "自然"], question: "曾文溪鐵道橋演變依年代先後排序為何？", items: ["第一代（1901 橋墩遺跡）", "第二代（1953 鋼樑橋）", "第三代（2013 高架橋）"], answer: [0, 1, 2], explain: "隨防洪需求演進，橋梁逐步升級。" }
+    { id: "FB1", stage: 1, type: "mcq", timeSec: 20, subjects: ["社會", "國語"], question: "拜溪墘文化最重視什麼精神？", scaffold: "面向溪流、無固定大廟。", options: ["敬畏河川與互助", "只靠圍牆不巡守", "填平河道建屋", "忽略上游降雨"], answer: 0, explain: "面向溪流祭拜反映與水共生的記憶。", tts: { nan: "", zh: "拜溪墘文化重視敬畏河川與互助。" } },
+    { id: "FB2", stage: 2, type: "mcq", timeSec: 20, subjects: ["自然"], question: "曲流哪一側通常水流較快、侵蝕較強？", scaffold: "外彎水流快。", options: ["凹岸", "凸岸", "河床中央", "沙洲頂部"], answer: 0, explain: "凹岸流速快、掏刷強；凸岸流速慢、易堆積。", tts: { nan: "", zh: "曲流凹岸水流較快、侵蝕較強。" } },
+    { id: "FB3", stage: 3, type: "mcq", timeSec: 25, subjects: ["自然", "社會"], question: "防汛巡守在豪雨時最優先做什麼？", scaffold: "監測與加固。", options: ["監測水位與加固薄弱段", "拆除堤防排水", "關閉所有觀測", "忽視警報"], answer: 0, explain: "即時掌握水位與搶修薄弱點能降低溢堤風險。", tts: { nan: "", zh: "豪雨時應監測水位並加固薄弱段。" } },
+    { id: "FB4", stage: 4, type: "mcq", timeSec: 20, subjects: ["自然", "藝術"], question: "河口濕地在防洪上扮演什麼角色？", scaffold: "像海綿一樣暫存水量。", options: ["蓄水緩衝的海綿", "加速暴漲的漏斗", "阻斷潮汐的石牆", "與水文無關"], answer: 0, explain: "濕地可暫存水量並減緩洪峰衝擊。", tts: { nan: "", zh: "河口濕地像蓄水緩衝的海綿。" } }
   ]
 };
 
 const FALLBACK_SVG = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450"><rect width="800" height="450" fill="#E8F5FD"/><text x="400" y="225" text-anchor="middle" font-size="32" font-weight="900" fill="#145DA0">曾文溪防線示意圖（缺圖備援）</text></svg>');
 
-let masterQuestions = [], questions = [], wrongQuestions = [], riskQuestions = [], qIdx = 0, currentFate = FATE_DECK[0];
+let masterQuestions = [], sprintIds = null, questions = [], wrongQuestions = [], riskQuestions = [], qIdx = 0, currentFate = FATE_DECK[0];
+let playMode = "sprint", deckAuditText = "-";
 let defense = CONFIG.startDefense, combo = 0, rescueLeft = 3, breachRescueLeft = 1;
 let activeGroup = 0, currentResponder = 0, roleShift = 0;
 let groups = [[],[],[],[]], groupScores = [0,0,0,0], betsArmed = [false,false,false,false];
@@ -522,12 +558,15 @@ let seatScores = {}, seatAnsCount = {}, totalStudents = 24;
 let answered = false, stealMode = false, orderPicked = [], storySeen = false, gameEnded = false;
 let eliminatedOpts = new Set(), triedGroups = new Set(), pauseReasons = new Set();
 let timerId = null, timeLeft = 25;
-let storyCutIdx = 0, storyTimer = null, storyAuto = true, narrationAudio = null;
+let storyCutIdx = 0, storyTimer = null, storyAuto = true, narrationAudio = null, storyModalMode = "story";
 let soundOn = true, bgmOn = true, audioCtx = null, bgmTimer = null, bgmNote = 0;
 const MELODY = [392, 440, 494, 440, 330, 392, 330, 294];
 const BASS = [196, 196, 165, 165, 147, 147, 196, 196];
 const $ = (id) => document.getElementById(id);
 
+function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
 function isTimerPaused() { return pauseReasons.size > 0; }
 function setPause(reason, on) {
   if (on) pauseReasons.add(reason); else pauseReasons.delete(reason);
@@ -593,6 +632,39 @@ function toggleSound() {
   $("soundBtn").textContent = soundOn ? "🔊 音效" : "🔇 靜音";
 }
 
+function toggleTtsBackup() {
+  CONFIG.tts.enabled = !CONFIG.tts.enabled;
+  $("ttsBackupBtn").textContent = `🗣️ 台語備援：${CONFIG.tts.enabled ? "開" : "關"}`;
+  $("ttsBackupBtn").classList.toggle("active-bgm", CONFIG.tts.enabled);
+}
+function speakSpeech(text, lang) {
+  if (!text || !("speechSynthesis" in window)) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+function playTtsBackup(item) {
+  if (!CONFIG.tts.enabled || !item || !item.tts) return;
+  const { nan, zh } = item.tts;
+  if (CONFIG.tts.preferNan && nan) {
+    if (/^https?:\/\/|\.mp3|\.wav|\.ogg/i.test(nan)) {
+      const audio = new Audio(nan);
+      audio.play().catch(() => speakSpeech(zh, "zh-TW"));
+      return;
+    }
+    if ("speechSynthesis" in window) {
+      const u = new SpeechSynthesisUtterance(nan);
+      u.lang = "nan-TW";
+      u.onerror = () => speakSpeech(zh, "zh-TW");
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+      return;
+    }
+  }
+  speakSpeech(zh, "zh-TW");
+}
+
 function shuffleArray(arr) {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -602,35 +674,92 @@ function shuffleArray(arr) {
   return a;
 }
 
-function orderByChapter(list) {
-  if (!$("chapterShuffleChk")?.checked) return shuffleArray(list);
-  const buckets = new Map();
-  list.forEach(q => {
-    const key = Math.min(4, Math.max(1, q.stage || 1));
-    if (!buckets.has(key)) buckets.set(key, []);
-    buckets.get(key).push(q);
-  });
-  return [1,2,3,4].flatMap(k => shuffleArray(buckets.get(k) || []));
+function normalizeQuestion(raw, i = 0) {
+  const stage = [1, 2, 3, 4].includes(Number(raw.stage)) ? Number(raw.stage) : ((i % 4) + 1);
+  const copy = { ...raw, stage };
+  copy.id = String(raw.id ?? `Q${i + 1}`);
+  copy.question = String(raw.question ?? raw.q ?? "");
+  copy.explain = String(raw.explain ?? "");
+  copy.fallback = raw.fallback || "";
+  const ttsRaw = raw.tts && typeof raw.tts === "object" ? raw.tts : {};
+  copy.tts = {
+    nan: String(ttsRaw.nan ?? ""),
+    zh: String(ttsRaw.zh ?? copy.question ?? "")
+  };
+  if (copy.type !== "order") {
+    const opts = Array.isArray(copy.options) && copy.options.length >= 2 ? copy.options.slice() : ["選項 A", "選項 B"];
+    let ansIdx = Number.isInteger(copy.answer) && copy.answer >= 0 && copy.answer < opts.length ? copy.answer : 0;
+    if ($("shuffleOptChk")?.checked) {
+      const pairs = opts.map((text, idx) => ({ text, isCorrect: idx === ansIdx }));
+      const shuffled = shuffleArray(pairs);
+      copy.options = shuffled.map(p => p.text);
+      copy.answer = shuffled.findIndex(p => p.isCorrect);
+    } else {
+      copy.options = opts;
+      copy.answer = ansIdx;
+    }
+  }
+  return copy;
+}
+
+function buildElasticDeck(list) {
+  const byStage = new Map(CONFIG.stages.map(s => [s, []]));
+  const useElastic = playMode === "sprint" && ($("elasticModeChk")?.checked ?? true);
+  const pool = (playMode === "sprint" && sprintIds && sprintIds.size > 0)
+    ? list.filter(it => sprintIds.has(String(it.id)))
+    : list;
+  const source = pool.length >= 12 ? pool : list;
+
+  for (const it of source) {
+    const s = [1,2,3,4].includes(Number(it.stage)) ? Number(it.stage) : 1;
+    byStage.get(s).push(it);
+  }
+
+  const counts = [];
+  const deck = [];
+  for (const s of CONFIG.stages) {
+    const bucket = $("chapterShuffleChk")?.checked ? shuffleArray(byStage.get(s) || []) : (byStage.get(s) || []).slice();
+    const target = useElastic
+      ? randInt(CONFIG.elasticRange.min, CONFIG.elasticRange.max)
+      : bucket.length;
+
+    const picked = bucket.slice(0, target);
+    if (useElastic && picked.length < CONFIG.elasticRange.min) {
+      const backups = shuffleArray(list.filter(x => !picked.includes(x)));
+      while (picked.length < CONFIG.elasticRange.min && backups.length) {
+        picked.push({ ...backups.pop(), stage: s });
+      }
+      const fb = FALLBACK_BANK.questions;
+      while (picked.length < CONFIG.elasticRange.min) {
+        picked.push({ ...fb[picked.length % fb.length], stage: s });
+      }
+    }
+    counts.push(`${s}:${picked.length}`);
+    deck.push(...picked);
+  }
+  deckAuditText = counts.join(" / ");
+  if ($("deckAuditTag")) $("deckAuditTag").textContent = `抽題檢核：${deckAuditText}（共 ${deck.length} 題）`;
+  if ($("hudAudit")) $("hudAudit").textContent = deckAuditText;
+  return $("chapterShuffleChk")?.checked ? deck : shuffleArray(deck);
+}
+
+function rebuildDeckFromMaster(toast = false) {
+  const rawDeck = buildElasticDeck(masterQuestions.length ? masterQuestions : FALLBACK_BANK.questions);
+  questions = rawDeck.map((q, i) => normalizeQuestion(q, i));
+  validateBank(questions);
+  if (toast) showToast(`已重新抽題：${deckAuditText}（共 ${questions.length} 題）`, true);
+  if ($("gameArea").style.display === "flex") {
+    prepareTurnModal(true);
+  }
 }
 
 function validateBank(list) {
   const missingExplain = list.filter(q => !q.explain).length;
   const badAns = list.filter(q => q.type === "order" ? !Array.isArray(q.answer) : (typeof q.answer !== "number" || q.answer < 0)).length;
   const blocked = missingExplain > 0 || badAns > 0;
-  const msg = `健檢：共 ${list.length} 題｜缺解析 ${missingExplain} 題｜索引異常 ${badAns} 題${blocked ? "（⚠️ 已擋錯提示，請補齊後再正式上台）" : "（✅ 通過）"}`;
+  const msg = `健檢：共 ${list.length} 題｜缺解析 ${missingExplain} 題｜索引異常 ${badAns} 題｜抽題分佈 ${deckAuditText}${blocked ? "（⚠️ 已擋錯提示，請補齊後再正式上台）" : "（✅ 通過）"}`;
   if ($("bankValidationMsg")) $("bankValidationMsg").textContent = msg;
   if (blocked) showToast(msg);
-}
-
-function normalizeQuestion(q) {
-  const copy = { ...q };
-  if (copy.type !== "order" && Array.isArray(copy.options) && $("shuffleOptChk")?.checked) {
-    const pairs = copy.options.map((text, idx) => ({ text, isCorrect: idx === copy.answer }));
-    const shuffled = shuffleArray(pairs);
-    copy.options = shuffled.map(p => p.text);
-    copy.answer = shuffled.findIndex(p => p.isCorrect);
-  }
-  return copy;
 }
 
 async function loadBank(url) {
@@ -640,24 +769,32 @@ async function loadBank(url) {
     const data = await r.json();
     let list = [], label = data.meta?.title || url;
     if (Array.isArray(data.useIds)) {
+      sprintIds = new Set(data.useIds.map(String));
       const mr = await fetch("./questions/bank-40-5上.json", { cache: "no-store" });
       if (!mr.ok) throw new Error("無法載入 bank-40-5上.json");
       const master = await mr.json();
-      const map = new Map((master.questions || []).map(q => [q.id, q]));
-      list = data.useIds.map(id => map.get(id)).filter(Boolean);
-      label = data.meta?.title || "20 題衝刺篩選版";
+      list = Array.isArray(master.questions) ? master.questions : (Array.isArray(master) ? master : []);
+      playMode = "sprint";
+      if ($("modeSelect")) $("modeSelect").value = "sprint";
+      label = data.meta?.title || "20 題衝刺篩選版（彈性抽題）";
     } else {
-      list = Array.isArray(data.questions) ? data.questions : FALLBACK_BANK.questions;
+      list = Array.isArray(data) ? data : (data.questions || data.items || FALLBACK_BANK.questions);
+      // 順便背景讀取 sprint useIds
+      try {
+        const sr = await fetch("./questions/bank-20-sprint.json", { cache: "no-store" });
+        if (sr.ok) {
+          const sd = await sr.json();
+          if (Array.isArray(sd.useIds)) sprintIds = new Set(sd.useIds.map(String));
+        }
+      } catch (_) {}
     }
     if (!list.length) list = FALLBACK_BANK.questions;
     masterQuestions = list;
-    questions = orderByChapter(list).map(normalizeQuestion);
-    validateBank(questions);
-    $("sourceStatus").textContent = `已載入：${label}（${questions.length} 題・4 關分桶洗牌）`;
+    rebuildDeckFromMaster(false);
+    $("sourceStatus").textContent = `已載入：${label}（${questions.length} 題・${playMode === "sprint" ? "短版彈性抽題" : "完整版"}）`;
   } catch (_) {
     masterQuestions = FALLBACK_BANK.questions;
-    questions = orderByChapter(masterQuestions).map(normalizeQuestion);
-    validateBank(questions);
+    rebuildDeckFromMaster(false);
     $("sourceStatus").textContent = "目前使用內建備援題庫（可從教師控制台匯入 JSON）";
   }
 }
@@ -747,7 +884,7 @@ function resolveQuestionMedia(q) {
 function syncStageVisual(q) {
   const frame = $("stageFrame"), img = $("storyImg");
   frame.classList.toggle("alert-mode", defense <= 45 || Boolean(currentFate?.storm));
-  setImgWithChain(img, [resolveQuestionMedia(q), STAGE_GIF[q?.stage], LEVEE_ALERT_JPG, STAGE_GIF[4]]);
+  setImgWithChain(img, [resolveQuestionMedia(q), q?.fallback ? assetUrl(q.fallback) : "", STAGE_GIF[q?.stage], LEVEE_ALERT_JPG, STAGE_GIF[4]]);
 }
 
 function setDefense(v) {
@@ -766,7 +903,7 @@ function drawFateCard() {
 }
 
 function startGuardFlow() {
-  if (!storySeen) openStoryModal(true);
+  if (!storySeen) openStoryModal("story", 0, true);
   else prepareTurnModal(true);
 }
 function finishStoryAndStart() {
@@ -858,8 +995,9 @@ function renderQuestion() {
   answered = false; stealMode = false; orderPicked = [];
   pauseReasons.clear(); eliminatedOpts.clear(); triedGroups.clear();
   currentResponder = activeGroup; triedGroups.add(activeGroup);
-  const q = questions[qIdx] || FALLBACK_BANK.questions[0];
+  const q = questions[qIdx] || normalizeQuestion(FALLBACK_BANK.questions[0]);
   $("progressText").textContent = `${qIdx + 1}/${questions.length}`;
+  if ($("hudAudit")) $("hudAudit").textContent = deckAuditText;
   $("turnText").textContent = `🎤 主答：第 ${currentResponder + 1} 組`;
   $("turnBox").classList.remove("steal-active");
   $("comboText").textContent = `✨ 連擊 ${combo}`;
@@ -948,12 +1086,12 @@ function judge(choice, btn) {
     const gain = (q.stage === 4 ? 6 : CONFIG.correctGain) + (currentFate.deltaDef || 0);
     setDefense(defense + gain);
     triggerFeedbackFX("heal");
-    // 高風險卡降容錯：搶答講理由改為 0.5 分
     const basePts = stealMode ? (currentFate.risk ? 0.5 : 1) : 2;
     const fatePts = stealMode ? 0 : (currentFate.bonusScore || 0);
     groupScores[currentResponder] += (basePts + fatePts);
     groups[currentResponder].forEach(s => seatScores[s] = (seatScores[s] || 0) + 1);
     playTone(587, 160, 0.03);
+    playTtsBackup(q);
     $("turnBox").classList.remove("steal-active");
     $("stealStatus").textContent = stealMode ? `⚡ 第 ${currentResponder + 1} 組搶答成功！` : "";
     $("feedbackText").textContent = `✅ 答對！防線 +${gain}%｜${q.explain || ""}`;
@@ -995,6 +1133,7 @@ function judge(choice, btn) {
     showToast(`請由老師點選「⚡拍板」指定搶答組（剩 ${remaining.length} 組可挑戰）`, true);
   } else {
     answered = true; clearInterval(timerId);
+    playTtsBackup(q);
     $("turnBox").classList.remove("steal-active");
     $("stealStatus").textContent = "全組皆已挑戰，5 秒後自動進入下一題。";
     $("feedbackText").textContent = `❌ 守線失敗｜${q.explain || ""}`;
@@ -1045,30 +1184,41 @@ function endGame(victory) {
 
 function retryWrongQuestions() {
   if (!wrongQuestions.length) return;
-  questions = shuffleArray([...new Map(wrongQuestions.map(q => [q.id, q])).values()]).map(normalizeQuestion);
+  questions = shuffleArray([...new Map(wrongQuestions.map(q => [q.id, q])).values()]).map((q, i) => normalizeQuestion(q, i));
   wrongQuestions = [];
   $("gameOverModal").classList.remove("open");
   prepareTurnModal(true);
 }
 function retryRiskQuestions() {
   if (!riskQuestions.length) return;
-  questions = shuffleArray([...new Map(riskQuestions.map(q => [q.id, q])).values()]).map(normalizeQuestion);
+  questions = shuffleArray([...new Map(riskQuestions.map(q => [q.id, q])).values()]).map((q, i) => normalizeQuestion(q, i));
   riskQuestions = [];
   $("gameOverModal").classList.remove("open");
   prepareTurnModal(true);
 }
 function restartFullGame() {
-  questions = orderByChapter(masterQuestions).map(normalizeQuestion);
+  rebuildDeckFromMaster(false);
   wrongQuestions = []; riskQuestions = [];
   $("gameOverModal").classList.remove("open");
   prepareTurnModal(true);
 }
 
 function advanceTurn() {
+  const prevStage = questions[qIdx]?.stage;
   if (qIdx + 1 >= questions.length) { endGame(defense > 0); return; }
   activeGroup = (activeGroup + 1) % 4;
   roleShift = (roleShift + 1) % CONFIG.roles.length;
   qIdx++;
+  const nextStage = questions[qIdx]?.stage;
+  if (prevStage && nextStage && nextStage !== prevStage) {
+    openStoryModal("transition", nextStage, false);
+  } else {
+    prepareTurnModal(false);
+  }
+}
+
+function confirmTransitionAndContinue() {
+  closeModal("storyModal");
   prepareTurnModal(false);
 }
 
@@ -1098,7 +1248,8 @@ function playStoryNarration() {
   narrationAudio = audio;
   audio.play().catch(() => {
     if ("speechSynthesis" in window) {
-      const u = new SpeechSynthesisUtterance(cut.text);
+      const txt = storyModalMode === "transition" ? cut.line : cut.text;
+      const u = new SpeechSynthesisUtterance(txt);
       u.lang = "zh-TW"; u.rate = 0.96;
       window.speechSynthesis.speak(u);
     }
@@ -1108,11 +1259,11 @@ function setStoryCut(idx) {
   storyCutIdx = idx % STORY_CUTS.length;
   const cut = STORY_CUTS[storyCutIdx];
   setImgWithChain($("storyCutImg"), [cut.src, cut.fallback, STAGE_GIF[4]]);
-  $("storyCutText").textContent = cut.text;
+  $("storyCutText").textContent = storyModalMode === "transition" ? cut.line : cut.text;
 }
 function startStoryAuto() {
   clearInterval(storyTimer);
-  if (!storyAuto) return;
+  if (!storyAuto || storyModalMode === "transition") return;
   storyTimer = setInterval(() => setStoryCut(storyCutIdx + 1), 6500);
 }
 function toggleStoryAuto() {
@@ -1120,11 +1271,31 @@ function toggleStoryAuto() {
   $("storyPlayBtn").textContent = storyAuto ? "⏸️ 暫停翻頁" : "▶️ 自動翻頁";
   storyAuto ? startStoryAuto() : clearInterval(storyTimer);
 }
-function openStoryModal(fromStart = false) {
-  setStoryCut(0); storyAuto = true;
-  $("storyPlayBtn").textContent = "⏸️ 暫停翻頁";
-  $("storyStartBtn").style.display = fromStart ? "inline-block" : "none";
-  startStoryAuto(); setPause("story", true); $("storyModal").classList.add("open");
+function openStoryModal(mode = "story", stageOrIdx = 0, fromStart = false) {
+  storyModalMode = mode;
+  if (mode === "transition") {
+    const cutIdx = Math.max(0, Math.min(STORY_CUTS.length - 1, (stageOrIdx || 1) - 1));
+    storyCutIdx = cutIdx;
+    $("storyModalTitle").textContent = `進入第 ${stageOrIdx} 幕・${STORY_CUTS[cutIdx].title.split("・")[1] || ""}`;
+    setStoryCut(cutIdx);
+    $("storyNavBtns").style.display = "none";
+    $("transitionNavBtns").style.display = "flex";
+    $("roleGuideGrid").style.display = "none";
+    $("storyStartBtn").style.display = "none";
+    clearInterval(storyTimer);
+  } else {
+    $("storyModalTitle").textContent = "🎬 曾文溪五人插畫團與青暝蛇交響曲";
+    setStoryCut(stageOrIdx);
+    storyAuto = true;
+    $("storyPlayBtn").textContent = "⏸️ 暫停翻頁";
+    $("storyNavBtns").style.display = "flex";
+    $("transitionNavBtns").style.display = "none";
+    $("roleGuideGrid").style.display = "grid";
+    $("storyStartBtn").style.display = fromStart ? "inline-block" : "none";
+    startStoryAuto();
+  }
+  setPause("story", true);
+  $("storyModal").classList.add("open");
 }
 function openCheatModal() { setPause("cheat", true); $("cheatModal").classList.add("open"); }
 function openTeacherModal() { setPause("teacher", true); $("teacherModal").classList.add("open"); }
@@ -1158,16 +1329,31 @@ function closeModal(id) {
   if (id === "teacherModal") setPause("teacher", false);
 }
 
+$("modeSelect").onchange = (e) => {
+  playMode = e.target.value;
+  if ($("elasticModeChk")) $("elasticModeChk").checked = (playMode === "sprint");
+  rebuildDeckFromMaster(true);
+  $("sourceStatus").textContent = `目前模式：${playMode === "sprint" ? "短版彈性抽題" : "完整版"}（${questions.length} 題）`;
+};
 $("bankSelect").onchange = (e) => loadBank(e.target.value);
-$("chapterShuffleChk").onchange = () => loadBank($("bankSelect").value);
-$("shuffleOptChk").onchange = () => loadBank($("bankSelect").value);
+$("elasticModeChk").onchange = (e) => {
+  playMode = e.target.checked ? "sprint" : "full";
+  if ($("modeSelect")) $("modeSelect").value = playMode;
+  rebuildDeckFromMaster(true);
+};
+$("chapterShuffleChk").onchange = () => rebuildDeckFromMaster(true);
+$("shuffleOptChk").onchange = () => rebuildDeckFromMaster(true);
 $("jsonFileInput").onchange = async (e) => {
   const f = e.target.files?.[0]; if (!f) return;
   const d = JSON.parse(await f.text());
-  let list = Array.isArray(d.questions) ? d.questions : FALLBACK_BANK.questions;
-  masterQuestions = list;
-  questions = orderByChapter(list).map(normalizeQuestion);
-  validateBank(questions);
+  if (Array.isArray(d.useIds)) {
+    sprintIds = new Set(d.useIds.map(String));
+    playMode = "sprint";
+    if ($("modeSelect")) $("modeSelect").value = "sprint";
+  } else {
+    masterQuestions = Array.isArray(d) ? d : (d.questions || d.items || FALLBACK_BANK.questions);
+  }
+  rebuildDeckFromMaster(true);
   $("sourceStatus").textContent = `已匯入：${f.name}（${questions.length} 題）`;
 };
 
