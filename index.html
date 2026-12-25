@@ -353,11 +353,11 @@
       </div>
     </div>
     <div class="role-guide-grid" id="roleGuideGrid">
-      <div class="role-guide-item"><div class="r-name">💧 水文觀測官</div><div class="r-desc">蛙鏡精靈・盯水位警報</div></div>
-      <div class="role-guide-item"><div class="r-name">📜 史料考據員</div><div class="r-desc">貓頭鷹・翻老地圖線索</div></div>
-      <div class="role-guide-item"><div class="r-name">🧱 沙包指揮官</div><div class="r-desc">狗隊長・喊跟注與拍板</div></div>
-      <div class="role-guide-item"><div class="r-name">📝 防線紀錄員</div><div class="r-desc">松鼠・記搶答與明細</div></div>
-      <div class="role-guide-item"><div class="r-name">🦢 黑琵生態大使</div><div class="r-desc">候鳥旅伴・守河口濕地</div></div>
+      <div class="role-guide-item"><img data-role-img="水文觀測官" alt="水文觀測官" style="width:54px;height:54px;object-fit:cover;border-radius:12px;margin:0 auto 4px;display:block;" /><div class="r-name">💧 水文觀測官</div><div class="r-desc">蛙鏡精靈・盯水位警報</div></div>
+      <div class="role-guide-item"><img data-role-img="史料考據員" alt="史料考據員" style="width:54px;height:54px;object-fit:cover;border-radius:12px;margin:0 auto 4px;display:block;" /><div class="r-name">📜 史料考據員</div><div class="r-desc">貓頭鷹・翻老地圖線索</div></div>
+      <div class="role-guide-item"><img data-role-img="沙包指揮官" alt="沙包指揮官" style="width:54px;height:54px;object-fit:cover;border-radius:12px;margin:0 auto 4px;display:block;" /><div class="r-name">🧱 沙包指揮官</div><div class="r-desc">狗隊長・喊跟注與拍板</div></div>
+      <div class="role-guide-item"><img data-role-img="防線紀錄員" alt="防線紀錄員" style="width:54px;height:54px;object-fit:cover;border-radius:12px;margin:0 auto 4px;display:block;" /><div class="r-name">📝 防線紀錄員</div><div class="r-desc">松鼠・記搶答與明細</div></div>
+      <div class="role-guide-item"><img data-role-img="黑琵生態大使" alt="黑琵生態大使" style="width:54px;height:54px;object-fit:cover;border-radius:12px;margin:0 auto 4px;display:block;" /><div class="r-name">🦢 黑琵生態大使</div><div class="r-desc">候鳥旅伴・守河口濕地</div></div>
     </div>
   </div>
 </div>
@@ -487,6 +487,14 @@ const QUESTION_MEDIA_MAP = {
   Q17: CULTURE_IMG.zengwenBridges, Q18: CULTURE_IMG.zengwenBridges, Q19: CULTURE_IMG.zengwenBridges,
   Q21: STAGE_GIF[1], Q22: STAGE_GIF[2], Q23: STAGE_GIF[2], Q24: STAGE_GIF[3],
   Q31: CULTURE_IMG.spoonbill, Q32: CULTURE_IMG.spoonbill, Q33: CULTURE_IMG.spoonbill, Q37: CULTURE_IMG.spoonbill
+};
+
+const ROLE_PORTRAITS = {
+  "水文觀測官": assetUrl("./assets/role-hydro.png"),
+  "史料考據員": assetUrl("./assets/role-history.png"),
+  "沙包指揮官": assetUrl("./assets/role-cmd.png"),
+  "防線紀錄員": assetUrl("./assets/role-log.png"),
+  "黑琵生態大使": assetUrl("./assets/role-eco.png")
 };
 
 const STORY_CUTS = [
@@ -960,7 +968,7 @@ function prepareTurnModal(first = false) {
   pauseReasons.clear(); eliminatedOpts.clear(); triedGroups.clear();
   if (first) {
     qIdx = 0; activeGroup = 0; roleShift = 0; combo = 0; rescueLeft = 3; breachRescueLeft = 1;
-    wrongQuestions = []; riskQuestions = []; groupScores = [0,0,0,0]; setDefense(CONFIG.startDefense);
+    wrongQuestions = []; riskQuestions = []; groupScores = [0,0,0,0]; passBonusAwarded = false; setDefense(CONFIG.startDefense);
     $("rescueBtn").textContent = `🃏 停表 (${rescueLeft})`; $("rescueBtn").disabled = false;
   }
   currentResponder = activeGroup;
@@ -1207,18 +1215,14 @@ function endGame(victory) {
   $("endSubtitle").textContent = victory
     ? `成功撐過全部 ${questions.length} 題挑戰！最終防線穩固度：${defense}%`
     : `已完成 ${qIdx + 1} / ${questions.length} 題，防線再次歸零。保留本次積分供檢討與重練！`;
-  $("endGroupGrid").innerHTML = groupScores.map((s, i) => `
-    <div class="end-card">
-      <div style="font-size:18px;font-weight:900;color:var(--river-deep);">第 ${i + 1} 組</div>
-      <div style="font-size:32px;font-weight:900;color:var(--sun-deep);">${Number(s.toFixed(1))} 分</div>
-    </div>
-  `).join("");
+  renderEndGroupGrid();
   let mvpSeat = 1, mvpScore = -1;
   for (let s = 1; s <= totalStudents; s++) {
     if ((seatScores[s] || 0) > mvpScore) { mvpScore = seatScores[s] || 0; mvpSeat = s; }
   }
   $("endMvpBox").textContent = `🏅 本局 MVP：${mvpSeat} 號（累積 ${mvpScore} 分）`;
   $("passBonusBtn").style.display = defense >= CONFIG.passThreshold ? "inline-block" : "none";
+  $("passBonusBtn").textContent = passBonusAwarded ? "✅ 已發放全班達標 +1 分" : "🌟 全班達標 +1 分";
   $("retryWrongBtn").style.display = wrongQuestions.length ? "inline-block" : "none";
   $("retryRiskBtn").style.display = riskQuestions.length ? "inline-block" : "none";
   $("gameOverModal").classList.add("open");
@@ -1334,6 +1338,17 @@ function openStoryModal(mode = "story", stageOrIdx = 0, fromStart = false) {
     $("transitionNavBtns").style.display = "none";
     $("roleGuideGrid").style.display = "grid";
     $("storyStartBtn").style.display = fromStart ? "inline-block" : "none";
+    document.querySelectorAll("[data-role-img]").forEach((imgEl) => {
+      const rName = imgEl.getAttribute("data-role-img");
+      const fallbackMap = {
+        "水文觀測官": STAGE_GIF[1],
+        "史料考據員": CULTURE_IMG.baiXiQian,
+        "沙包指揮官": CULTURE_IMG.guardianLandmarks,
+        "防線紀錄員": STAGE_GIF[3],
+        "黑琵生態大使": CULTURE_IMG.spoonbill
+      };
+      setImgWithChain(imgEl, [ROLE_PORTRAITS[rName], fallbackMap[rName], STAGE_GIF[4]]);
+    });
     startStoryAuto();
   }
   setPause("story", true);
@@ -1357,7 +1372,27 @@ function renderScoreGrid() {
   `).join("");
 }
 function openScoreModal() { renderScoreGrid(); $("scoreModal").classList.add("open"); }
-function awardAllClass() { for (let i = 1; i <= totalStudents; i++) seatScores[i] = (seatScores[i] || 0) + 1; saveSeats(); renderScoreGrid(); showToast("已為全班座號各 +1 分！", true); }
+function renderEndGroupGrid() {
+  if (!$("endGroupGrid")) return;
+  $("endGroupGrid").innerHTML = groupScores.map((s, i) => `
+    <div class="end-card">
+      <div style="font-size:18px;font-weight:900;color:var(--river-deep);">第 ${i + 1} 組</div>
+      <div style="font-size:32px;font-weight:900;color:var(--sun-deep);">${Number(s.toFixed(1))} 分</div>
+    </div>
+  `).join("");
+}
+let passBonusAwarded = false;
+function awardAllClass() {
+  for (let i = 1; i <= totalStudents; i++) seatScores[i] = (seatScores[i] || 0) + 1;
+  if ($("gameOverModal")?.classList.contains("open") && !passBonusAwarded) {
+    passBonusAwarded = true;
+    groupScores = groupScores.map(s => s + 1);
+    renderEndGroupGrid();
+  }
+  saveSeats();
+  if ($("scoreModal")?.classList.contains("open")) renderScoreGrid();
+  showToast("已為全班座號各 +1 分（含各組達標加分）！", true);
+}
 function resetSeatScores() { for (let i = 1; i <= 60; i++) { seatScores[i] = 0; seatAnsCount[i] = 0; } saveSeats(); renderScoreGrid(); }
 function exportScoresCsv() {
   const rows = [["座號","積分","作答次數"], ...Array.from({ length: totalStudents }, (_, i) => [i+1, seatScores[i+1]||0, seatAnsCount[i+1]||0])];
@@ -1402,7 +1437,25 @@ $("jsonFileInput").onchange = async (e) => {
 initSeats();
 loadTtsConfig();
 shuffleGroups();
-loadBank("./questions/bank-40-5上.json");
+async function loadAssetManifest() {
+  try {
+    const r = await fetch(assetUrl("./assets/manifest.json"), { cache: "no-store" });
+    if (!r.ok) return;
+    const m = await r.json();
+    if (m.questionMedia && typeof m.questionMedia === "object") {
+      for (const [qid, path] of Object.entries(m.questionMedia)) {
+        if (path) QUESTION_MEDIA_MAP[qid] = assetUrl(path);
+      }
+    }
+    if (Array.isArray(m.storyCuts)) {
+      m.storyCuts.forEach((sc, idx) => {
+        if (STORY_CUTS[idx] && sc.src) STORY_CUTS[idx].src = assetUrl(sc.src);
+        if (STORY_CUTS[idx] && sc.fallback) STORY_CUTS[idx].fallback = assetUrl(sc.fallback);
+      });
+    }
+  } catch (_) {}
+}
+loadAssetManifest().finally(() => loadBank("./questions/bank-40-5上.json"));
 updateLeveeBanner();
 </script>
 </body>
