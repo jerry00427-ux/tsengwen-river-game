@@ -11,25 +11,25 @@
         "stage": 1,
         "name": "拜溪墘與溪畔守護",
         "line": "對著溪水拜拜求平安，把河邊的故事記下來。",
-        "image": "./assets/stage-1-baixi.jpg"
+        "image": "./assets/bai-xi-qian.jpg"
       },
       {
         "stage": 2,
         "name": "渡海王船與三代鐵道橋",
         "line": "從以前搭船過海到三代火車橋，看看大家怎麼走過來的。",
-        "image": "./assets/stage-2-river-bridge.jpg"
+        "image": "./assets/wang-chuan.jpg"
       },
       {
         "stage": 3,
         "name": "水流地形與防汛巡守",
         "line": "看懂河彎、石頭坑和堤防，一起守住家園。",
-        "image": "./assets/stage-3-terrain-dike.jpg"
+        "image": "./assets/meander.gif"
       },
       {
         "stage": 4,
         "name": "河口濕地與黑琵共生",
         "line": "濕地像大塊海綿，幫我們留住水和黑面琵鷺。",
-        "image": "./assets/stage-4-wetland-spoonbill.jpg"
+        "image": "./assets/black-faced-spoonbill.jpg"
       }
     ],
     "ttsConfig": {
@@ -40,56 +40,1416 @@
       "note": "優先使用瀏覽器 Web Speech API 閩南語（nan-TW）；若裝置無閩南語聲源，改用預錄 mp3/wav（tts.nan）或退回 zh-TW。"
     },
     "roles": [
-      { "id": "hydro", "name": "水文觀測官", "task": "盯水位、河彎、河階和濕地線索" },
-      { "id": "history", "name": "史料考據員", "task": "對對看拜溪、王船和三代火車橋的故事" },
-      { "id": "cmd", "name": "沙包指揮官", "task": "聽大家想法，決定最後要選哪一個" },
-      { "id": "log", "name": "防線紀錄員", "task": "顧時間、守秩序，記下厲害的地方" },
-      { "id": "eco", "name": "黑琵生態大使", "task": "顧濕地、尊重不同做法、愛護生命" }
+      {
+        "id": "hydro",
+        "name": "水文觀測官",
+        "task": "盯水位、河彎、河階和濕地線索"
+      },
+      {
+        "id": "history",
+        "name": "史料考據員",
+        "task": "對對看拜溪、王船和三代火車橋的故事"
+      },
+      {
+        "id": "cmd",
+        "name": "沙包指揮官",
+        "task": "聽大家想法，決定最後要選哪一個"
+      },
+      {
+        "id": "log",
+        "name": "防線紀錄員",
+        "task": "顧時間、守秩序，記下厲害的地方"
+      },
+      {
+        "id": "eco",
+        "name": "黑琵生態大使",
+        "task": "顧濕地、尊重不同做法、愛護生命"
+      }
     ]
   },
   "questions": [
-    { "id": "Q01", "stage": 1, "type": "mcq", "mode": "normal", "timeSec": 20, "subjects": ["本土語", "社會"], "issues": ["環境教育", "生命教育", "多元文化教育"], "standards": ["Cb-III-2", "本土語-III-1"], "media": "./assets/stage-1-baixi.jpg", "fallback": "./assets/stage-1-baixi.jpg", "question": "曾文溪「拜溪墘」跟一般去大廟拜拜比，哪裡最不一樣？", "scaffold": "想一想：不用蓋大廟，直接在溪邊做什麼？", "tts": { "nan": "曾文溪「拜溪墘」文化上顯著的特色是啥物？", "zh": "曾文溪拜溪墘最明顯的特徵是什麼？" }, "options": ["沒有大廟，直接在溪邊對著水流拜拜", "只有除夕半夜才能靠近溪邊", "只能請市長或大官來拜", "一定要爬到山頂才能拜"], "answer": 0, "explain": "以前溪流常改道，大家就直接到岸邊對著水拜拜，求平安。" },
-    { "id": "Q02", "stage 1, "type": "tf", "mode": "speed", "timeSec": 20, "subjects": ["本土語", "社會"], "issues": ["環境教育", "多元文化教育"], "standards": ["Ab-II-1", "本土語-II-2"], "media": "./assets/stage-1-baixi.jpg", "fallback": "./assets/stage-1-baixi.jpg", "question": "以前的人用「青暝蛇」形容曾文溪很會亂跑、愛改道，這句話對嗎？", "scaffold": "想一想：曾文溪以前是不是常常換路流？", "tts": { "nan": "教案內底用「青暝蛇」比喻曾文溪定定改道，按呢敢著？", "zh": "教案中以青暝蛇比喻曾文溪改道，對嗎？" }, "options": ["對，以前常改道也常淹水", "不對，青暝蛇是指高山上的冰"], "answer": 0, "explain": "曾文溪以前常換河道，大家就用「青暝蛇」來形容它捉摸不定。" },
-    { "id": "Q03", "stage": 1, "type": "mcq", "mode": "normal", "timeSec": 25, "subjects": ["社會", "本土語"], "issues": ["生命教育", "多元文化教育"], "standards": ["Cb-III-1", "2b-III-2"], "media": "./assets/stage-1-baixi.jpg", "fallback": "./assets/stage-1-baixi.jpg", "question": "中元普渡從以前殺豬宰羊改成素牲，比較像哪一種想法？", "scaffold": "想一想：少殺生、也比較不會浪費。", "tts": { "nan": "七月普渡用素牲代替殺豬宰羊，較貼近啥物關懷？", "zh": "農曆七月普渡改用素牲，較貼近哪種關懷？" }, "options": ["愛惜生命，也順便顧環境", "以後通通不准拜拜了", "改用鐵塊當供品", "不准大家參加普渡"], "answer": 0, "explain": "改用素牲還是有敬天的心，也多了一分愛護動物和環境的想法。" },
-    { "id": "Q04", "stage 1, "type": "mcq", "mode": "speed", "timeSec": 20, "subjects": ["本土語", "社會"], "issues": ["多元文化教育", "環境教育"], "standards": ["Cb-II-1", "本土語-II-1"], "media": "./assets/stage-1-baixi.jpg", "fallback": "./assets/stage-1-baixi.jpg", "question": "在曾文溪旁邊，哪一種東西最像村子的「守護神」？", "scaffold": "找找看：村口的老樹或石頭。", "tts": { "nan": "下面佗一項是曾文溪邊常見的鎮水守護物？", "zh": "下列哪一項是曾文溪畔常見的守護意象？" }, "options": ["東溪洲老榕樹和石頭公", "高速公路收費站", "裝貨櫃的大港口", "海底電話線的房子"], "answer": 0, "explain": "老榕樹、石頭公、劍獅和石象，都是以前大家用來鎮水保平安的依靠。" },
-    { "id": "Q05", "stage 1, "type": "mcq", "mode": "bonus", "timeSec": 25, "subjects": ["社會", "本土語"], "issues": ["多元文化教育", "環境教育"], "standards": ["2b-III-2", "Cb-III-2"], "media": "./assets/stage-1-baixi.jpg", "fallback": "./assets/stage-1-baixi.jpg", "question": "不同地方對拜溪有不同叫法（像拜溪墘、拜溪頭），我們該怎麼看？", "scaffold": "想一想：每個地方的生活習慣不一樣。", "tts": { "nan": "各地拜溪的稱呼無仝，這展現啥物態度？", "zh": "各地對拜溪有不同稱呼，展現什麼態度？" }, "options": ["尊重每個地方自己的做法", "只有一種叫法才算對", "全臺灣一定要改同一個名字", "代表溪裡沒有魚蝦"], "answer": 0, "explain": "大家住的地方不同，拜溪的方式也不一樣，互相尊重就好。" },
-    { "id": "Q06", "stage 1, "type": "mcq", "mode": "normal", "timeSec": 20, "subjects": ["社會"], "issues": ["環境教育", "生命教育"], "standards": ["Ab-III-3", "1b-III-3"], "media": "./assets/stage-1-baixi.jpg", "fallback": "./assets/stage-1-baixi.jpg", "question": "以前「拜溪墘」的村子常蓋在容易淹水的地方，為什麼？", "scaffold": "想一想：沒水不能活，但大水來又很可怕。", "tts": { "nan": "拜溪墘聚落為啥物定佇會淹水的所在？", "zh": "拜溪墘聚落為何多分布於易淹水地帶？" }, "options": ["需要用溪水，又怕淹水，只好拜拜求平安", "故意挑最容易淹水的地方蓋廟", "只是為了找觀光客來拍照", "跟河水高不高完全沒關係"], "answer": 0, "explain": "以前人要靠溪水生活，又怕大水沖走家園，所以常到溪邊祈求平安。" },
-    { "id": "Q07", "stage 1, "type": "tf", "mode": "normal", "timeSec": 20, "subjects": ["本土語"], "issues": ["多元文化教育"], "standards": ["本土語-III-2"], "media": "./assets/stage-1-baixi.jpg", "fallback": "./assets/stage-1-baixi.jpg", "question": "台語的「拜溪墘」裡，「墘」是水邊、岸邊的意思，對嗎？", "scaffold": "想像你站在溪邊，腳踩在邊邊。", "tts": { "nan": "「拜溪墘」的「墘」是水岸邊的意思，按呢敢著？", "zh": "拜溪墘的墘是指岸邊嗎？" }, "options": ["對，就是溪岸邊", "不對，是指很深的海底"], "answer": 0, "explain": "「墘」在台語就是邊邊、岸邊，拜溪墘就是在溪岸邊拜拜。" },
-    { "id": "Q08", "stage 1, "type": "mcq", "mode": "bonus", "timeSec": 25, "subjects": ["社會", "本土語"], "issues": ["環境教育", "生命教育", "多元文化教育"], "standards": ["1c-III-1", "Cb-III-2"], "media": "./assets/stage-1-baixi.jpg", "fallback": "./assets/stage-1-baixi.jpg", "question": "上游下起超大豪雨時，哪一種做法最聰明又顧到文化？", "scaffold": "聽氣象、做防洪，也別忘了以前的故事。", "tts": { "nan": "面對大水，佗一種做法會當顧安全閣顧文化？", "zh": "面對豪雨，哪種做法最兼顧安全與文化？" }, "options": ["看警報、快撤離、顧水土，也保留敬水故事", "只拜拜，完全不看颱風警報", "把整條溪填平蓋馬路", "當作以前的事都沒發生過"], "answer": 0, "explain": "現在防淹水要靠警報和治水，同時把以前敬水的心意記下來。" },
-    { "id": "Q09", "stage 1, "type": "spot", "mode": "normal", "timeSec": 25, "subjects": ["社會", "本土語"], "issues": ["多元文化教育"], "standards": ["2b-III-2", "1a-II-1"], "media": "./assets/stage-1-baixi.jpg", "fallback": "./assets/stage-1-baixi.jpg", "question": "關於拜溪墘和溪邊守護物，哪一句最像真的？", "scaffold": "分清楚：哪些是真事，哪些是亂編的。", "tts": { "nan": "關於拜溪墘佮溪邊守護物，佗一句上合事實？", "zh": "關於拜溪墘與守護物，哪一句最合事實？" }, "options": ["有些村子沒大廟，會靠老樹或石頭公鎮水", "每個拜溪村子都要蓋皇宮", "有了堤防後，以前的故事就沒用了", "只有外地人才會去拜溪"], "answer": 0, "explain": "曾文溪邊很多村子沒有大廟，會用老榕樹或石頭公當守護。" },
-    { "id": "Q10", "stage 1, "type": "mcq", "mode": "normal", "timeSec": 20, "subjects": ["社會"], "issues": ["生命教育", "環境教育"], "standards": ["Cb-III-1", "1b-III-3"], "media": "./assets/stage-1-baixi.jpg", "fallback": "./assets/stage-1-baixi.jpg", "question": "以前的人在溪邊拜拜，除了求好收成，還想著什麼？", "scaffold": "想想大水來時，大家最難過的事。", "tts": { "nan": "先民佇溪邊祭拜，除了顧收成，閣有啥物生命關懷？", "zh": "先民在溪畔祭拜，還包含哪種生命關懷？" }, "options": ["懷念水災裡離開的人，提醒大家珍惜生命", "叫大家去大水裡玩水", "只在乎賺大錢", "不用管鄰居死活"], "answer": 0, "explain": "以前水災很危險，拜拜也帶著思念和珍惜生命的提醒。" },
-
-    { "id": "Q11", "stage 2, "type": "mcq", "mode": "speed", "timeSec": 20, "subjects": ["社會", "本土語"], "issues": ["多元文化教育", "生命教育"], "standards": ["Cb-III-1", "本土語-III-1"], "media": "./assets/stage-2-river-bridge.jpg", "fallback": "./assets/stage-2-river-bridge.jpg", "question": "以前搭木船從大陸來臺灣，大家最怕哪一片海？", "scaffold": "水很深、浪又急的臺灣海峽。", "tts": { "nan": "清朝先民過海來臺灣，上驚佗一片海？", "zh": "清代先民渡海來臺，最擔憂哪片海域？" }, "options": ["黑水溝（臺灣海峽）", "日月潭", "阿里山神木區", "玉山山頂"], "answer": 0, "explain": "以前過黑水溝很危險，所以船員和家人都很靠信仰求平安。" },
-    { "id": "Q12", "stage 2, "type": "mcq", "mode": "normal", "timeSec": 20, "subjects": ["社會", "本土語"], "issues": ["多元文化教育"], "standards": ["Cb-III-2", "2b-III-2"], "media": "./assets/stage-2-river-bridge.jpg", "fallback": "./assets/stage-2-river-bridge.jpg", "question": "臺灣海邊常看到「有港口就有媽祖廟」，這是為什麼？", "scaffold": "出海討生活的人，最需要心安。", "tts": { "nan": "臺灣海邊定定「有港就有媽祖廟」，代表啥物？", "zh": "臺灣沿海常有港口就有媽祖廟，反映什麼？" }, "options": ["大家靠船和捕魚吃飯，需要信仰求心安", "規定媽祖廟只能蓋在沙灘上", "港口旁邊不能蓋別的房子", "只是為了給觀光客打卡"], "answer 0, "explain": "靠海生活的人常把信仰蓋在港口旁，讓出海的人有寄託。" },
-    { "id": "Q13", "stage 2, "type": "order", "mode": "bonus", "timeSec": 30, "subjects": ["社會", "本土語"], "issues": ["多元文化教育", "生命教育"], "standards": ["1a-II-2", "Ba-III-1"], "media": "./assets/stage-2-river-bridge.jpg", "fallback": "./assets/stage-2-river-bridge.jpg", "question": "王船醮辦活動的時候，照先後順序排排看！", "scaffold": "先有船 → 繞一繞 → 送走。", "tts": { "nan": "王船醮的順序，按怎排才著？", "zh": "王船醮科儀由先到後的順序為何？" }, "items": ["造好王船、開光", "在村子繞境祈福", "送王（遊天河／燒王船）"], "answer": [0, 1, 2], "explain": "先造船迎王、繞境賜福，最後送王圓滿結束。" },
-    { "id": "Q14", "stage 2, "type": "mcq", "mode": "normal", "timeSec": 20, "subjects": ["社會"], "issues": ["生命教育", "多元文化教育"], "standards": ["Bc-III-1", "Cb-III-2"], "media": "./assets/stage-2-river-bridge.jpg", "fallback": "./assets/stage-2-river-bridge.jpg", "question": "以前辦王船醮、送瘟疫，跟大家的生活有什麼關係？", "scaffold": "以前沒現在的藥和醫院，大家怎麼求平安？", "tts": { "nan": "早期王船醮佮瘟疫、送瘟有啥物關係？", "zh": "早期王船醮與瘟疫、送瘟有何關係？" }, "options": ["大家一起拜拜，希望病快退、人平安", "為了製造更多垃圾", "只能在冬天關在室內辦", "跟村子一點關係都沒有"], "answer": 0, "explain": "以前遇到傳染病很怕，大家會用集體儀式祈求平安。" },
-    { "id": "Q15", "stage 2, "type": "mcq", "mode": "speed", "timeSec": 20, "subjects": ["社會", "本土語"], "issues": ["多元文化教育"], "standards": ["Cb-III-2", "Cc-III-2"], "media": "./assets/stage-2-river-bridge.jpg", "fallback": "./assets/stage-2-river-bridge.jpg", "question": "西港刈香常說「香醮合一」，是什麼意思？", "scaffold": "繞境拜拜＋王醮活動合在一起。", "tts": { "nan": "西港刈香講「香醮合一」，是啥物意思？", "zh": "西港刈香的香醮合一指什麼？" }, "options": ["繞境和王醮合在一起，把很多村子連起來", "只有點香，完全沒有陣頭", "一年辦四次而且不出村子", "只准外地人參加"], "answer": 0, "explain": "西港刈香把繞境和王醮結合，讓附近好幾個村子一起參與。" },
-    { "id": "Q16", "stage 2, "type": "mcq", "mode": "speed", "timeSec": 20, "subjects": ["社會"], "issues": ["多元文化教育"], "standards": ["Cb-III-1", "Ab-III-2"], "media": "./assets/stage-2-river-bridge.jpg", "fallback": "./assets/stage-2-river-bridge.jpg", "question": "1908 年全臺灣火車通車後，對附近城鎮最直接的好處是？", "scaffold": "南北跑來跑去變快了。", "tts": { "nan": "1908 年縱貫線通車，對咱遮的庄頭有啥物影響？", "zh": "1908 年縱貫線通車對區域發展有何影響？" }, "options": ["南北移動變快，買賣和往來更方便", "害所有港口馬上不能用", "馬路全部拆掉不用了", "農作物再也不能運出去"], "answer": 0, "explain": "火車讓大家往來更快，城鎮和農產也更容易連結。" },
-    { "id": "Q17", "stage 2, "type": "order", "mode": "bonus", "timeSec": 30, "subjects": ["社會"], "issues": ["環境教育", "多元文化教育"], "standards": ["1a-II-2", "Ca-III-2"], "media": "./assets/stage-2-river-bridge.jpg", "fallback": "./assets/stage-2-river-bridge.jpg", "question": "曾文溪三代火車橋，照蓋好的先後排排看！", "scaffold": "1901 橋墩 → 1953 鋼樑橋 → 2013 高架橋。", "tts": { "nan": "曾文溪鐵道橋三代，照時間先後按怎排？", "zh": "曾文溪三代鐵道橋依年代先後如何排序？" }, "items": ["第一代（1901 年橋墩遺跡）", "第二代（1953 年前後鋼樑橋）", "第三代（2013 年前後高架橋）"], "answer": [0, 1, 2], "explain": "隨著河道變化和防洪需求，火車橋一代比一代升級。" },
-    { "id": "Q18", "stage 2, "type": "mcq", "mode": "normal", "timeSec": 20, "subjects": ["社會"], "issues": ["環境教育", "多元文化教育"], "standards": ["Cb-III-2", "1b-III-3"], "media": "./assets/stage-2-river-bridge.jpg", "fallback": "./assets/stage-2-river-bridge.jpg", "question": "把舊火車橋的遺跡留下來，最棒的原因是什麼？", "scaffold": "讓以後的人還能看到以前怎麼蓋橋。", "tts": { "nan": "留著舊鐵道橋遺跡，有啥物重要意義？", "zh": "保存舊鐵道橋遺跡的主要意義是什麼？" }, "options": ["留著當證據，讓大家知道以前交通和河流的故事", "不准任何人靠近河邊", "拿來當垃圾場", "拆掉改蓋百貨公司"], "answer": 0, "explain": "留下舊橋遺跡，就像活教材一樣能看到以前的工程與河道。" },
-    { "id": "Q19", "stage 2, "type": "tf", "mode": "normal", "timeSec": 20, "subjects": ["社會"], "issues": ["多元文化教育"], "standards": ["Cb-III-2"], "media": "./assets/stage-2-river-bridge.jpg", "fallback": "./assets/stage-2-river-bridge.jpg", "question": "曾文溪第一代火車橋遺跡和第二代橋，在 2008 年被列為歷史建築，對嗎？", "scaffold": "想一想：這兩座橋是不是有留下來？", "tts": { "nan": "曾文溪第一代佮第二代鐵橋，2008 年列做歷史建築，著無？", "zh": "曾文溪第一代與第二代鐵道橋於 2008 年列為歷史建築，對嗎？" }, "options": ["對，都有留下來當作老建築", "不對，三座橋全拆光了"], "answer": 0, "explain": "第一代橋墩和第二代橋都見證了臺南的鐵路與治水歷史。" },
-    { "id": "Q20", "stage 2, "type": "mcq", "mode": "bonus", "timeSec": 25, "subjects": ["社會", "本土語"], "issues": ["多元文化教育", "生命教育"], "standards": ["2b-III-2", "Cb-III-2"], "media": "./assets/stage-2-river-bridge.jpg", "fallback": "./assets/stage-2-river-bridge.jpg", "question": "看到別村的廟會或老橋，哪一種態度最好？", "scaffold": "先聽聽背後的故事，再尊重。", "tts": { "nan": "面對無仝的祭典佮古蹟，佗一種態度上好？", "zh": "面對不同祭典與古蹟，哪種態度最適合？" }, "options": ["搞懂由來，尊重每個地方的回憶", "只覺得自己家鄉的最好", "笑別人拜拜的方式", "在老牆壁上亂畫"], "answer": 0, "explain": "先了解別人的故事，再尊重不一樣的習慣，才算真的懂。" },
-
-    { "id": "Q21", "stage 3, "type": "tf", "mode": "speed", "timeSec": 20, "subjects": ["自然", "社會"], "issues": ["環境教育", "戶外教育"], "standards": ["INd-II-5", "Ab-II-1"], "media": "./assets/stage-3-terrain-dike.jpg", "fallback": "./assets/stage-3-terrain-dike.jpg", "question": "壺穴是不是水流帶著小石頭一直打轉，把河床磨出圓圓的洞？", "scaffold": "想像洗衣機裡石頭滾來滾去。", "tts": { "nan": "壺穴是水流共塗沙旋咧磨出來的，按呢敢著？", "zh": "壺穴是水流帶動砂石旋轉磨蝕形成的嗎？" }, "options": ["對，水流磨出來的", "不對，是火山噴出來的"], "answer": 0, "explain": "水渦帶著砂石在石頭上一直磨，久了就會磨出壺穴。" },
-    { "id": "Q22", "stage 3, "type": "tf", "mode": "normal", "timeSec": 20, "subjects": ["自然", "社會"], "issues": ["環境教育", "戶外教育"], "standards": ["INd-III-9", "2a-III-1"], "media": "./assets/stage-3-terrain-dike.jpg", "fallback": "./assets/stage-3-terrain-dike.jpg", "question": "河流轉彎時，外彎（凹岸）通常水跑得比較快、沖得比較用力，對嗎？", "scaffold": "騎腳踏車轉彎時，人會往外甩。", "tts": { "nan": "曲流彎曲的所在，凹岸水流較緊、沖蝕較重，著無？", "zh": "曲流凹岸通常水流較快、侵蝕較強，對嗎？" }, "options": ["對，外彎水急容易掏岸", "不對，外彎都在堆沙子"], "answer": 0, "explain": "水流衝向凹岸時力道大，容易把岸邊沖刷掉。" },
-    { "id": "Q23", "stage 3, "type": "tf", "mode": "speed", "timeSec": 20, "subjects": ["自然", "社會"], "issues": ["環境教育", "戶外教育"], "standards": ["INd-II-5", "2a-III-1"], "media": "./assets/stage-3-terrain-dike.jpg", "fallback": "./assets/stage-3-terrain-dike.jpg", "question": "河流轉彎的內彎（凸岸）因為水比較慢，沙子容易堆起來變沙洲，對嗎？", "scaffold": "水慢下來就搬不動沙子了。", "tts": { "nan": "曲流凸岸水流較慢，塗沙較容易疊起來，著無？", "zh": "曲流凸岸水流較緩，泥沙容易堆積，對嗎？" }, "options": ["對，內彎容易堆泥沙", "不對，內彎沖得最兇"], "answer": 0, "explain": "凸岸水流比較慢，帶著的泥沙就會慢慢沉下來。" },
-    { "id": "Q24", "stage 3, "type": "mcq", "mode": "bonus", "timeSec": 25, "subjects": ["自然", "社會", "本土語"], "issues": ["環境教育", "戶外教育"], "standards": ["Ab-III-3", "INd-II-5"], "media": "./assets/stage-3-terrain-dike.jpg", "fallback": "./assets/stage-3-terrain-dike.jpg", "question": "河階有「老的高、新的低」這個現象，對挑地方蓋房子有什麼幫助？", "scaffold": "比比看：高處和低處哪裡比較不容易淹到？", "tts": { "nan": "河階「老高新低」，對起厝揣所在有啥物幫助？", "zh": "河階老高新低對聚落選址有何啟示？" }, "options": ["比較高的階地通常比較不容易淹水", "越靠近水面越安全", "每層高度都一模一樣", "只有高山才有河階"], "answer 0, "explain": "高一點的階地離水面遠，淹水機率較低，但還是要看有沒有堤防。" },
-    { "id": "Q25", "stage 3, "type": "mcq", "mode": "bonus", "timeSec": 25, "subjects": ["自然", "社會", "本土語"], "issues": ["環境教育", "戶外教育"], "standards": ["INf-III-3", "2a-III-1"], "media": "./assets/stage-3-terrain-dike.jpg", "fallback": "./assets/stage-3-terrain-dike.jpg", "question": "河邊伸出來像箭一樣的「橫堤（水箭）」，主要是幫堤防做什麼？", "scaffold": "幫水流改改方向，別直接撞堤防。", "tts": { "nan": "「橫堤（水箭）」佇河邊，主要是咧做啥物？", "zh": "橫堤（水箭）的主要功能是什麼？" }, "options": ["減緩沖刷、把水流導開，讓局部堆沙", "把整條溪水完全擋住", "讓河水倒流回山上", "讓天上再也不下雨"], "answer 0, "explain": "橫堤可以分散水流力道，減少堤防被直接掏空。" },
-    { "id": "Q26", "stage 3, "type": "mcq", "mode": "normal", "timeSec": 25, "subjects": ["自然"], "issues": ["環境教育", "戶外教育"], "standards": ["INd-III-2", "pe-III-1"], "media": "./assets/stage-3-terrain-dike.jpg", "fallback": "./assets/stage-3-terrain-dike.jpg", "question": "做倒水實驗想看「水量大小」的差別，哪一種做法才公平？", "scaffold": "只改倒多少水，其他條件都一樣。", "tts": { "nan": "做水流實驗欲比「水大細」，按怎做才公平？", "zh": "做流水實驗比較水量大小時，如何控制變因？" }, "options": ["坡度和沙子都一樣，只改倒水多寡", "坡度、沙子、水量一起改", "每次換不同水槽和土", "不記下來，全靠猜的"], "answer 0, "explain": "實驗一次只改一個條件，才知道到底是誰造成的。" },
-    { "id": "Q27", "stage 3, "type": "mcq", "mode": "speed", "timeSec": 20, "subjects": ["自然"], "issues": ["環境教育"], "standards": ["INd-III-9", "INc-III-6"], "media": "./assets/stage-3-terrain-dike.jpg", "fallback": "./assets/stage-3-terrain-dike.jpg", "question": "從曾文溪上游走到下游，河床斜度和石頭大小通常會怎麼變？", "scaffold": "越往下走越平，大石頭早就滾不動了。", "tts": { "nan": "對頂流走到下流，河床斜度佮石頭大細會按怎變？", "zh": "從上游往下游，坡度與礫石粒徑如何變化？" }, "options": ["變平緩，石頭也大多變小", "變陡峭，石頭變超大", "完全沒有變", "只有上游才有沙子"], "answer 0, "explain": "下游比較平、水流也穩，大石頭多留在上游或中游。" },
-    { "id": "Q28", "stage 3, "type": "tf", "mode": "speed", "timeSec": 20, "subjects": ["自然"], "issues": ["環境教育", "生命教育"], "standards": ["INd-III-13", "INc-III-5"], "media": "./assets/stage-3-terrain-dike.jpg", "fallback": "./assets/stage-3-terrain-dike.jpg", "question": "溪水暴漲、跑得超快時，撞擊河床和堤防的力量會變大，對嗎？", "scaffold": "水又多又急，推力一定更強。", "tts": { "nan": "溪水暴漲、流甲誠緊，對河床佮堤防的衝擊會變大，著無？", "zh": "溪水暴漲流速增加時，對河床與堤防的衝擊會增強嗎？" }, "options": ["對，沖刷和淹水風險都變高", "不對，水越多越溫柔"], "answer 0, "explain": "豪雨讓水量和流速都衝高，堤防承受的壓力也變大。" },
-    { "id": "Q29", "stage 3, "type": "mcq", "mode": "normal", "timeSec": 25, "subjects": ["社會", "自然"], "issues": ["戶外教育", "生命教育"], "standards": ["2a-III-1", "1b-III-3"], "media": "./assets/stage-3-terrain-dike.jpg", "fallback": "./assets/stage-3-terrain-dike.jpg", "question": "去河邊校外教學時，第一件一定要做好的事是什麼？", "scaffold": "安全第一，別靠近危險的地方。", "tts": { "nan": "去河邊踏查，第一要緊的是啥物？", "zh": "戶外踏查河岸時，最優先的原則是什麼？" }, "options": ["顧好水邊和車子安全，再對照河彎地形", "跑到河中間拍照", "爬上陡峭護岸比誰高", "自己偷跑離開隊伍"], "answer 0, "explain": "出門觀察先顧安全，跟著老師和隊伍一起看地形。" },
-    { "id": "Q30", "stage 3, "type": "mcq", "mode": "bonus", "timeSec": 25, "subjects": ["自然", "社會"], "issues": ["環境教育"], "standards": ["INg-III-4", "Ab-III-3"], "media": "./assets/stage-3-terrain-dike.jpg", "fallback": "./assets/stage-3-terrain-dike.jpg", "question": "暴雨越來越強，如果只一直把堤防蓋高，可能會遇到什麼麻煩？", "scaffold": "外面擋住了，裡面的水排得出去嗎？", "tts": { "nan": "若干焦一直起懸堤防，可能會拄著啥物問題？", "zh": "單靠加高堤防可能遇到什麼限制？" }, "options": ["裡面水排不出、花錢多，還是可能淹水", "從此再也不會淹水", "堤防會自己長高", "河水會自己蒸發光"], "answer 0, "explain": "防洪不能只靠高牆，還要搭配存水、排水和撤離路線。" },
-
-    { "id": "Q31", "stage 4, "type": "mcq", "mode": "speed", "timeSec": 25, "subjects": ["自然", "社會"], "issues": ["環境教育", "海洋教育", "戶外教育"], "standards": ["INg-III-3", "2a-III-2"], "media": "./assets/stage-4-wetland-spoonbill.jpg", "fallback": "./assets/stage-4-wetland-spoonbill.jpg", "question": "曾文溪口濕地像「海綿」，最厲害的兩個本事是什麼？", "scaffold": "能吸住多餘的水，也能把髒東西沉下來。", "tts": { "nan": "曾文溪口濕地親像「海綿」，伊上重要的兩項功能是啥物？", "zh": "曾文溪口濕地像海綿，主要包含哪兩項功能？" }, "options": ["幫溪水存起來、順便過濾髒東西", "發電和挖石油", "做塑膠袋和水泥", "把候鳥通通趕走"], "answer 0, "explain": "濕地可以擋住大水衝擊，也能讓泥沙沉澱、幫水質變乾淨。" },
-    { "id": "Q32", "stage 4, "type": "mcq", "mode": "normal", "timeSec": 25, "subjects": ["自然"], "issues": ["海洋教育", "生命教育", "戶外教育"], "standards": ["INb-III-6", "INe-III-11"], "media": "./assets/stage-4-wetland-spoonbill.jpg", "fallback": "./assets/stage-4-wetland-spoonbill.jpg", "question": "黑面琵鷺扁扁像湯匙的嘴巴，主要是拿來怎麼找吃的？", "scaffold": "台語叫「喇杯」，在水裡左右掃。", "tts": { "nan": "黑面琵鷺扁扁親像湯匙的喙，是按怎揣食？", "zh": "黑面琵鷺湯匙狀嘴喙與哪種覓食方式有關？" }, "options": ["在淺水裡左右掃動，找小魚小蝦", "在樹幹上啄蟲", "潛到深海追鯨魚", "啃硬梆梆的樹皮"], "answer": 0, "explain": "黑面琵鷺靠嘴尖感覺，在淺灘左右掃動抓小魚蝦。" },
-    { "id": "Q33", "stage 4, "type": "mcq", "mode": "bonus", "timeSec": 25, "subjects": ["自然", "社會"], "issues": ["環境教育", "海洋教育", "生命教育"], "standards": ["INc-III-8", "INe-III-13"], "media": "./assets/stage-4-wetland-spoonbill.jpg", "fallback": "./assets/stage-4-wetland-spoonbill.jpg", "question": "大家常說黑面琵鷺是「保護傘物種」，是什麼意思？", "scaffold": "撐開一把傘，底下的生物也一起被遮到。", "tts": { "nan": "黑面琵鷺叫做「保護傘物種」，意思是啥物？", "zh": "黑面琵鷺被視為保護傘物種的意思是什麼？" }, "options": ["顧好牠的家，整片濕地的動植物也會一起受保護", "牠會幫別的鳥撐傘擋雨", "牠是地球上唯一的鳥", "只要顧牠，水髒也沒關係"], "answer 0, "explain": "黑面琵鷺需要乾淨的濕地，守住牠就能一起守住很多生物。" },
-    { "id": "Q34", "stage 4, "type": "mcq", "mode": "normal", "timeSec": 25, "subjects": ["自然", "社會", "本土語"], "issues": ["環境教育", "海洋教育", "生命教育"], "standards": ["INc-III-9", "2a-III-2"], "media": "./assets/stage-4-wetland-spoonbill.jpg", "fallback": "./assets/stage-4-wetland-spoonbill.jpg", "question": "把「天然濕地」和「傳統魚塭」比一比，哪一句說得最完整？", "scaffold": "都能留水，但養殖方式和生活功能不一樣。", "tts": { "nan": "天然濕地佮傳統魚塭比起來，佗一句較周全？", "zh": "比較天然濕地與傳統魚塭，哪句較周全？" }, "options": ["都能存水和留住生物，但照顧方式與討生活角色不同", "魚塭對大自然完全沒用", "天然濕地不能有任何人靠近", "裡面的生物完全一模一樣"], "answer": 0, "explain": "友善養殖的魚塭也能幫候鳥找吃的，兼顧漁民生活和生態。" },
-    { "id": "Q35", "stage 4, "type": "mcq", "mode": "speed", "timeSec": 25, "subjects": ["自然"], "issues": ["環境教育", "海洋教育", "戶外教育"], "standards": ["INb-III-7", "INd-II-5"], "media": "./assets/stage-4-wetland-spoonbill.jpg", "fallback": "./assets/stage-4-wetland-spoonbill.jpg", "question": "海邊沙丘種馬鞍藤這種草，最能幫海邊做什麼？", "scaffold": "根像網子一樣抓緊沙子。", "tts": { "nan": "海邊沙丘種馬鞍藤，對海岸有啥物幫助？", "zh": "海岸沙丘種植馬鞍藤有何幫助？" }, "options": ["抓緊沙子，擋風也減緩海浪沖刷", "讓海水更容易倒灌", "讓沙灘全部不見", "擋住太陽照海面"], "answer 0, "explain": "馬鞍藤的根能穩住沙丘，減少風吹沙和海浪掏刷。" },
-    { "id": "Q36", "stage 4, "type": "mcq", "mode": "normal", "timeSec": 25, "subjects": ["自然", "社會"], "issues": ["環境教育", "海洋教育"], "standards": ["INg-III-1", "1c-III-1"], "media": "./assets/stage-4-wetland-spoonbill.jpg", "fallback": "./assets/stage-4-wetland-spoonbill.jpg", "question": "海邊只排消波塊、不管沙子怎麼跑，可能會發生什麼事？", "scaffold": "這邊擋住了，隔壁海灘可能會少沙。", "tts": { "nan": "海岸若干焦排消波塊、無顧輸沙，可能會按怎？", "zh": "海岸只依賴消波塊而忽略輸沙，可能有何副作用？" }, "options": ["風景變單調、不好親水，還可能害隔壁岸邊被沖走", "沙灘會自己變寬十倍", "海水會變成淡水", "以後完全不用修"], "answer 0, "explain": "護岸不能只看眼前一塊，也要顧到沙子流動和海岸風景。" },
-    { "id": "Q37", "stage 4, "type": "mcq", "mode": "normal", "timeSec": 25, "subjects": ["社會", "自然"], "issues": ["海洋教育", "戶外教育"], "standards": ["2a-III-2", "INg-III-3"], "media": "./assets/stage-4-wetland-spoonbill.jpg", "fallback": "./assets/stage-4-wetland-spoonbill.jpg", "question": "曾文溪口濕地有沙洲、潟湖和泥灘，它主要在哪裡？", "scaffold": "溪水流進大海的交界處。", "tts": { "nan": "曾文溪口濕地佇佗位？", "zh": "曾文溪口濕地主要位於哪裡？" }, "options": ["曾文溪出海口跟海邊交界的地方", "阿里山最高的地方", "中央山脈山頂", "水庫最底下"], "answer 0, "explain": "河口濕地剛好在淡水和海水交會處，是很多生物的家。" },
-    { "id": "Q38", "stage 4, "type": "mcq", "mode": "bonus", "timeSec": 25, "subjects": ["社會"], "issues": ["環境教育", "海洋教育", "生命教育"], "standards": ["1c-III-1", "Dc-III-1"], "media": "./assets/stage-4-wetland-spoonbill.jpg", "fallback": "./assets/stage-4-wetland-spoonbill.jpg", "question": "大家在討論海邊要開發還是要保育、意見打架時，怎麼做最好？", "scaffold": "拿出資料、聽大家說，再找更好的方法。", "tts": { "nan": "討論河口開發佮保育，佗一種做法上適當？", "zh": "討論河口開發與保育衝突時，最適合的做法是？" }, "options": ["攤開資料、聽漁民和保育團體說，再挑折衷方案", "只聽其中一派就決定", "傳謠言罵反對的人", "乾脆不要討論"], "answer 0, "explain": "遇到意見不同時，看證據、好好溝通，才能找到長遠的做法。" },
-    { "id": "Q39", "stage 4, "type": "tf", "mode": "speed", "timeSec": 20, "subjects": ["自然", "本土語"], "issues": ["環境教育", "海洋教育", "生命教育"], "standards": ["INg-III-7", "INd-III-12"], "media": "./assets/stage-4-wetland-spoonbill.jpg", "fallback": "./assets/stage-4-wetland-spoonbill.jpg", "question": "平常省水、少碳排、不亂丟垃圾，對河口和海洋有幫助，對嗎？", "scaffold": "路上丟的垃圾，下雨可能會被沖進水溝再流到海裡。", "tts": { "nan": "平時省水、減碳、毋通亂擲垃圾，對河口佮海有幫助，著無？", "zh": "日常節水、減碳與不亂丟垃圾對流域與海洋有幫助嗎？" }, "options": ["對，我們的小動作會慢慢影響整條河和大海", "不對，海邊跟陸地完全沒關係"], "answer": 0, "explain": "整條河通到大海，平常少垃圾、省一點水，就是在幫濕地。" },
-    { "id": "Q40", "stage 4, "type": "mcq", "mode": "bonus", "timeSec": 25, "subjects": ["社會", "自然", "本土語"], "issues": ["環境教育", "海洋教育", "生命教育", "戶外教育", "多元文化教育"], "standards": ["Ab-III-3", "INd-III-9", "2a-III-2"], "media": "./assets/stage-4-wetland-spoonbill.jpg", "fallback": "./assets/stage-4-wetland-spoonbill.jpg", "question": "走完曾文溪的故事、火車橋、河彎和濕地，哪一句最能當作結尾？", "scaffold": "從山到海是一整條線。", "tts": { "nan": "行完曾文溪，佗一句上能總結咱學到的？", "zh": "走完曾文溪，哪一句最能統整流域特性？" }, "options": ["山和水連在一起，安全、故事和生態都要一起顧", "每一段都沒關係，分開看就好", "只要蓋超高圍牆就沒事了", "老故事只寫在課本裡，跟我們無關"], "answer 0, "explain": "曾文溪把信仰、交通、地形和濕地串在一起，要一起守護。" }
+    {
+      "id": "Q01",
+      "stage": 1,
+      "type": "mcq",
+      "mode": "normal",
+      "timeSec": 20,
+      "subjects": [
+        "本土語",
+        "社會"
+      ],
+      "issues": [
+        "環境教育",
+        "生命教育",
+        "多元文化教育"
+      ],
+      "standards": [
+        "Cb-III-2",
+        "本土語-III-1"
+      ],
+      "media": "./assets/bai-xi-qian.jpg",
+      "fallback": "./assets/guardian-landmarks.jpg",
+      "question": "曾文溪「拜溪墘」跟一般去大廟拜拜比，哪裡最不一樣？",
+      "scaffold": "想一想：不用蓋大廟，直接在溪邊做什麼？",
+      "tts": {
+        "nan": "曾文溪「拜溪墘」文化上顯著的特色是啥物？",
+        "zh": "曾文溪拜溪墘最明顯的特徵是什麼？"
+      },
+      "options": [
+        "沒有大廟，直接在溪邊對著水流拜拜",
+        "只有除夕半夜才能靠近溪邊",
+        "只能請市長或大官來拜",
+        "一定要爬到山頂才能拜"
+      ],
+      "answer": 0,
+      "explain": "以前溪流常改道，大家就直接到岸邊對著水拜拜，求平安。"
+    },
+    {
+      "id": "Q02",
+      "stage": 1,
+      "type": "tf",
+      "mode": "speed",
+      "timeSec": 20,
+      "subjects": [
+        "本土語",
+        "社會"
+      ],
+      "issues": [
+        "環境教育",
+        "多元文化教育"
+      ],
+      "standards": [
+        "Ab-II-1",
+        "本土語-II-2"
+      ],
+      "media": "./assets/bai-xi-qian.jpg",
+      "fallback": "./assets/guardian-landmarks.jpg",
+      "question": "以前的人用「青暝蛇」形容曾文溪很會亂跑、愛改道，這句話對嗎？",
+      "scaffold": "想一想：曾文溪以前是不是常常換路流？",
+      "tts": {
+        "nan": "教案內底用「青暝蛇」比喻曾文溪定定改道，按呢敢著？",
+        "zh": "教案中以青暝蛇比喻曾文溪改道，對嗎？"
+      },
+      "options": [
+        "對，以前常改道也常淹水",
+        "不對，青暝蛇是指高山上的冰"
+      ],
+      "answer": 0,
+      "explain": "曾文溪以前常換河道，大家就用「青暝蛇」來形容它捉摸不定。"
+    },
+    {
+      "id": "Q03",
+      "stage": 1,
+      "type": "mcq",
+      "mode": "normal",
+      "timeSec": 25,
+      "subjects": [
+        "社會",
+        "本土語"
+      ],
+      "issues": [
+        "生命教育",
+        "多元文化教育"
+      ],
+      "standards": [
+        "Cb-III-1",
+        "2b-III-2"
+      ],
+      "media": "./assets/guardian-landmarks.jpg",
+      "fallback": "./assets/bai-xi-qian.jpg",
+      "question": "中元普渡從以前殺豬宰羊改成素牲，比較像哪一種想法？",
+      "scaffold": "想一想：少殺生、也比較不會浪費。",
+      "tts": {
+        "nan": "七月普渡用素牲代替殺豬宰羊，較貼近啥物關懷？",
+        "zh": "農曆七月普渡改用素牲，較貼近哪種關懷？"
+      },
+      "options": [
+        "愛惜生命，也順便顧環境",
+        "以後通通不准拜拜了",
+        "改用鐵塊當供品",
+        "不准大家參加普渡"
+      ],
+      "answer": 0,
+      "explain": "改用素牲還是有敬天的心，也多了一分愛護動物和環境的想法。"
+    },
+    {
+      "id": "Q04",
+      "stage": 1,
+      "type": "mcq",
+      "mode": "speed",
+      "timeSec": 20,
+      "subjects": [
+        "本土語",
+        "社會"
+      ],
+      "issues": [
+        "多元文化教育",
+        "環境教育"
+      ],
+      "standards": [
+        "Cb-II-1",
+        "本土語-II-1"
+      ],
+      "media": "./assets/guardian-landmarks.jpg",
+      "fallback": "./assets/bai-xi-qian.jpg",
+      "question": "在曾文溪旁邊，哪一種東西最像村子的「守護神」？",
+      "scaffold": "找找看：村口的老樹或石頭。",
+      "tts": {
+        "nan": "下面佗一項是曾文溪邊常見的鎮水守護物？",
+        "zh": "下列哪一項是曾文溪畔常見的守護意象？"
+      },
+      "options": [
+        "東溪洲老榕樹和石頭公",
+        "高速公路收費站",
+        "裝貨櫃的大港口",
+        "海底電話線的房子"
+      ],
+      "answer": 0,
+      "explain": "老榕樹、石頭公、劍獅和石象，都是以前大家用來鎮水保平安的依靠。"
+    },
+    {
+      "id": "Q05",
+      "stage": 1,
+      "type": "mcq",
+      "mode": "bonus",
+      "timeSec": 25,
+      "subjects": [
+        "社會",
+        "本土語"
+      ],
+      "issues": [
+        "多元文化教育",
+        "環境教育"
+      ],
+      "standards": [
+        "2b-III-2",
+        "Cb-III-2"
+      ],
+      "media": "./assets/bai-xi-qian.jpg",
+      "fallback": "./assets/guardian-landmarks.jpg",
+      "question": "不同地方對拜溪有不同叫法（像拜溪墘、拜溪頭），我們該怎麼看？",
+      "scaffold": "想一想：每個地方的生活習慣不一樣。",
+      "tts": {
+        "nan": "各地拜溪的稱呼無仝，這展現啥物態度？",
+        "zh": "各地對拜溪有不同稱呼，展現什麼態度？"
+      },
+      "options": [
+        "尊重每個地方自己的做法",
+        "只有一種叫法才算對",
+        "全臺灣一定要改同一個名字",
+        "代表溪裡沒有魚蝦"
+      ],
+      "answer": 0,
+      "explain": "大家住的地方不同，拜溪的方式也不一樣，互相尊重就好。"
+    },
+    {
+      "id": "Q06",
+      "stage": 1,
+      "type": "mcq",
+      "mode": "normal",
+      "timeSec": 20,
+      "subjects": [
+        "社會"
+      ],
+      "issues": [
+        "環境教育",
+        "生命教育"
+      ],
+      "standards": [
+        "Ab-III-3",
+        "1b-III-3"
+      ],
+      "media": "./assets/bai-xi-qian.jpg",
+      "fallback": "./assets/guardian-landmarks.jpg",
+      "question": "以前「拜溪墘」的村子常蓋在容易淹水的地方，為什麼？",
+      "scaffold": "想一想：沒水不能活，但大水來又很可怕。",
+      "tts": {
+        "nan": "拜溪墘聚落為啥物定佇會淹水的所在？",
+        "zh": "拜溪墘聚落為何多分布於易淹水地帶？"
+      },
+      "options": [
+        "需要用溪水，又怕淹水，只好拜拜求平安",
+        "故意挑最容易淹水的地方蓋廟",
+        "只是為了找觀光客來拍照",
+        "跟河水高不高完全沒關係"
+      ],
+      "answer": 0,
+      "explain": "以前人要靠溪水生活，又怕大水沖走家園，所以常到溪邊祈求平安。"
+    },
+    {
+      "id": "Q07",
+      "stage": 1,
+      "type": "tf",
+      "mode": "normal",
+      "timeSec": 20,
+      "subjects": [
+        "本土語"
+      ],
+      "issues": [
+        "多元文化教育"
+      ],
+      "standards": [
+        "本土語-III-2"
+      ],
+      "media": "./assets/bai-xi-qian.jpg",
+      "fallback": "./assets/guardian-landmarks.jpg",
+      "question": "台語的「拜溪墘」裡，「墘」是水邊、岸邊的意思，對嗎？",
+      "scaffold": "想像你站在溪邊，腳踩在邊邊。",
+      "tts": {
+        "nan": "「拜溪墘」的「墘」是水岸邊的意思，按呢敢著？",
+        "zh": "拜溪墘的墘是指岸邊嗎？"
+      },
+      "options": [
+        "對，就是溪岸邊",
+        "不對，是指很深的海底"
+      ],
+      "answer": 0,
+      "explain": "「墘」在台語就是邊邊、岸邊，拜溪墘就是在溪岸邊拜拜。"
+    },
+    {
+      "id": "Q08",
+      "stage": 1,
+      "type": "mcq",
+      "mode": "bonus",
+      "timeSec": 25,
+      "subjects": [
+        "社會",
+        "本土語"
+      ],
+      "issues": [
+        "環境教育",
+        "生命教育",
+        "多元文化教育"
+      ],
+      "standards": [
+        "1c-III-1",
+        "Cb-III-2"
+      ],
+      "media": "./assets/bai-xi-qian.jpg",
+      "fallback": "./assets/guardian-landmarks.jpg",
+      "question": "上游下起超大豪雨時，哪一種做法最聰明又顧到文化？",
+      "scaffold": "聽氣象、做防洪，也別忘了以前的故事。",
+      "tts": {
+        "nan": "面對大水，佗一種做法會當顧安全閣顧文化？",
+        "zh": "面對豪雨，哪種做法最兼顧安全與文化？"
+      },
+      "options": [
+        "看警報、快撤離、顧水土，也保留敬水故事",
+        "只拜拜，完全不看颱風警報",
+        "把整條溪填平蓋馬路",
+        "當作以前的事都沒發生過"
+      ],
+      "answer": 0,
+      "explain": "現在防淹水要靠警報和治水，同時把以前敬水的心意記下來。"
+    },
+    {
+      "id": "Q09",
+      "stage": 1,
+      "type": "spot",
+      "mode": "normal",
+      "timeSec": 25,
+      "subjects": [
+        "社會",
+        "本土語"
+      ],
+      "issues": [
+        "多元文化教育"
+      ],
+      "standards": [
+        "2b-III-2",
+        "1a-II-1"
+      ],
+      "media": "./assets/bai-xi-qian.jpg",
+      "fallback": "./assets/guardian-landmarks.jpg",
+      "question": "關於拜溪墘和溪邊守護物，哪一句最像真的？",
+      "scaffold": "分清楚：哪些是真事，哪些是亂編的。",
+      "tts": {
+        "nan": "關於拜溪墘佮溪邊守護物，佗一句上合事實？",
+        "zh": "關於拜溪墘與守護物，哪一句最合事實？"
+      },
+      "options": [
+        "有些村子沒大廟，會靠老樹或石頭公鎮水",
+        "每個拜溪村子都要蓋皇宮",
+        "有了堤防後，以前的故事就沒用了",
+        "只有外地人才會去拜溪"
+      ],
+      "answer": 0,
+      "explain": "曾文溪邊很多村子沒有大廟，會用老榕樹或石頭公當守護。"
+    },
+    {
+      "id": "Q10",
+      "stage": 1,
+      "type": "mcq",
+      "mode": "normal",
+      "timeSec": 20,
+      "subjects": [
+        "社會"
+      ],
+      "issues": [
+        "生命教育",
+        "環境教育"
+      ],
+      "standards": [
+        "Cb-III-1",
+        "1b-III-3"
+      ],
+      "media": "./assets/bai-xi-qian.jpg",
+      "fallback": "./assets/guardian-landmarks.jpg",
+      "question": "以前的人在溪邊拜拜，除了求好收成，還想著什麼？",
+      "scaffold": "想想大水來時，大家最難過的事。",
+      "tts": {
+        "nan": "先民佇溪邊祭拜，除了顧收成，閣有啥物生命關懷？",
+        "zh": "先民在溪畔祭拜，還包含哪種生命關懷？"
+      },
+      "options": [
+        "懷念水災裡離開的人，提醒大家珍惜生命",
+        "叫大家去大水裡玩水",
+        "只在乎賺大錢",
+        "不用管鄰居死活"
+      ],
+      "answer": 0,
+      "explain": "以前水災很危險，拜拜也帶著思念和珍惜生命的提醒。"
+    },
+    {
+      "id": "Q11",
+      "stage": 2,
+      "type": "mcq",
+      "mode": "speed",
+      "timeSec": 20,
+      "subjects": [
+        "社會",
+        "本土語"
+      ],
+      "issues": [
+        "多元文化教育",
+        "生命教育"
+      ],
+      "standards": [
+        "Cb-III-1",
+        "本土語-III-1"
+      ],
+      "media": "./assets/wang-chuan.jpg",
+      "fallback": "./assets/zengwen-bridges.jpg",
+      "question": "以前搭木船從大陸來臺灣，大家最怕哪一片海？",
+      "scaffold": "水很深、浪又急的臺灣海峽。",
+      "tts": {
+        "nan": "清朝先民過海來臺灣，上驚佗一片海？",
+        "zh": "清代先民渡海來臺，最擔憂哪片海域？"
+      },
+      "options": [
+        "黑水溝（臺灣海峽）",
+        "日月潭",
+        "阿里山神木區",
+        "玉山山頂"
+      ],
+      "answer": 0,
+      "explain": "以前過黑水溝很危險，所以船員和家人都很靠信仰求平安。"
+    },
+    {
+      "id": "Q12",
+      "stage": 2,
+      "type": "mcq",
+      "mode": "normal",
+      "timeSec": 20,
+      "subjects": [
+        "社會",
+        "本土語"
+      ],
+      "issues": [
+        "多元文化教育"
+      ],
+      "standards": [
+        "Cb-III-2",
+        "2b-III-2"
+      ],
+      "media": "./assets/wang-chuan.jpg",
+      "fallback": "./assets/zengwen-bridges.jpg",
+      "question": "臺灣海邊常看到「有港口就有媽祖廟」，這是為什麼？",
+      "scaffold": "出海討生活的人，最需要心安。",
+      "tts": {
+        "nan": "臺灣海邊定定「有港就有媽祖廟」，代表啥物？",
+        "zh": "臺灣沿海常有港口就有媽祖廟，反映什麼？"
+      },
+      "options": [
+        "大家靠船和捕魚吃飯，需要信仰求心安",
+        "規定媽祖廟只能蓋在沙灘上",
+        "港口旁邊不能蓋別的房子",
+        "只是為了給觀光客打卡"
+      ],
+      "answer": 0,
+      "explain": "靠海生活的人常把信仰蓋在港口旁，讓出海的人有寄託。"
+    },
+    {
+      "id": "Q13",
+      "stage": 2,
+      "type": "order",
+      "mode": "bonus",
+      "timeSec": 30,
+      "subjects": [
+        "社會",
+        "本土語"
+      ],
+      "issues": [
+        "多元文化教育",
+        "生命教育"
+      ],
+      "standards": [
+        "1a-II-2",
+        "Ba-III-1"
+      ],
+      "media": "./assets/wang-chuan.jpg",
+      "fallback": "./assets/zengwen-bridges.jpg",
+      "question": "王船醮辦活動的時候，照先後順序排排看！",
+      "scaffold": "先有船 → 繞一繞 → 送走。",
+      "tts": {
+        "nan": "王船醮的順序，按怎排才著？",
+        "zh": "王船醮科儀由先到後的順序為何？"
+      },
+      "items": [
+        "造好王船、開光",
+        "在村子繞境祈福",
+        "送王（遊天河／燒王船）"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "先造船迎王、繞境賜福，最後送王圓滿結束。"
+    },
+    {
+      "id": "Q14",
+      "stage": 2,
+      "type": "mcq",
+      "mode": "normal",
+      "timeSec": 20,
+      "subjects": [
+        "社會"
+      ],
+      "issues": [
+        "生命教育",
+        "多元文化教育"
+      ],
+      "standards": [
+        "Bc-III-1",
+        "Cb-III-2"
+      ],
+      "media": "./assets/wang-chuan.jpg",
+      "fallback": "./assets/zengwen-bridges.jpg",
+      "question": "以前辦王船醮、送瘟疫，跟大家的生活有什麼關係？",
+      "scaffold": "以前沒現在的藥和醫院，大家怎麼求平安？",
+      "tts": {
+        "nan": "早期王船醮佮瘟疫、送瘟有啥物關係？",
+        "zh": "早期王船醮與瘟疫、送瘟有何關係？"
+      },
+      "options": [
+        "大家一起拜拜，希望病快退、人平安",
+        "為了製造更多垃圾",
+        "只能在冬天關在室內辦",
+        "跟村子一點關係都沒有"
+      ],
+      "answer": 0,
+      "explain": "以前遇到傳染病很怕，大家會用集體儀式祈求平安。"
+    },
+    {
+      "id": "Q15",
+      "stage": 2,
+      "type": "mcq",
+      "mode": "speed",
+      "timeSec": 20,
+      "subjects": [
+        "社會",
+        "本土語"
+      ],
+      "issues": [
+        "多元文化教育"
+      ],
+      "standards": [
+        "Cb-III-2",
+        "Cc-III-2"
+      ],
+      "media": "./assets/wang-chuan.jpg",
+      "fallback": "./assets/zengwen-bridges.jpg",
+      "question": "西港刈香常說「香醮合一」，是什麼意思？",
+      "scaffold": "繞境拜拜＋王醮活動合在一起。",
+      "tts": {
+        "nan": "西港刈香講「香醮合一」，是啥物意思？",
+        "zh": "西港刈香的香醮合一指什麼？"
+      },
+      "options": [
+        "繞境和王醮合在一起，把很多村子連起來",
+        "只有點香，完全沒有陣頭",
+        "一年辦四次而且不出村子",
+        "只准外地人參加"
+      ],
+      "answer": 0,
+      "explain": "西港刈香把繞境和王醮結合，讓附近好幾個村子一起參與。"
+    },
+    {
+      "id": "Q16",
+      "stage": 2,
+      "type": "mcq",
+      "mode": "speed",
+      "timeSec": 20,
+      "subjects": [
+        "社會"
+      ],
+      "issues": [
+        "多元文化教育"
+      ],
+      "standards": [
+        "Cb-III-1",
+        "Ab-III-2"
+      ],
+      "media": "./assets/zengwen-bridges.jpg",
+      "fallback": "./assets/wang-chuan.jpg",
+      "question": "1908 年全臺灣火車通車後，對附近城鎮最直接的好處是？",
+      "scaffold": "南北跑來跑去變快了。",
+      "tts": {
+        "nan": "1908 年縱貫線通車，對咱遮的庄頭有啥物影響？",
+        "zh": "1908 年縱貫線通車對區域發展有何影響？"
+      },
+      "options": [
+        "南北移動變快，買賣和往來更方便",
+        "害所有港口馬上不能用",
+        "馬路全部拆掉不用了",
+        "農作物再也不能運出去"
+      ],
+      "answer": 0,
+      "explain": "火車讓大家往來更快，城鎮和農產也更容易連結。"
+    },
+    {
+      "id": "Q17",
+      "stage": 2,
+      "type": "order",
+      "mode": "bonus",
+      "timeSec": 30,
+      "subjects": [
+        "社會"
+      ],
+      "issues": [
+        "環境教育",
+        "多元文化教育"
+      ],
+      "standards": [
+        "1a-II-2",
+        "Ca-III-2"
+      ],
+      "media": "./assets/zengwen-bridges.jpg",
+      "fallback": "./assets/wang-chuan.jpg",
+      "question": "曾文溪三代火車橋，照蓋好的先後排排看！",
+      "scaffold": "1901 橋墩 → 1953 鋼樑橋 → 2013 高架橋。",
+      "tts": {
+        "nan": "曾文溪鐵道橋三代，照時間先後按怎排？",
+        "zh": "曾文溪三代鐵道橋依年代先後如何排序？"
+      },
+      "items": [
+        "第一代（1901 年橋墩遺跡）",
+        "第二代（1953 年前後鋼樑橋）",
+        "第三代（2013 年前後高架橋）"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "隨著河道變化和防洪需求，火車橋一代比一代升級。"
+    },
+    {
+      "id": "Q18",
+      "stage": 2,
+      "type": "mcq",
+      "mode": "normal",
+      "timeSec": 20,
+      "subjects": [
+        "社會"
+      ],
+      "issues": [
+        "環境教育",
+        "多元文化教育"
+      ],
+      "standards": [
+        "Cb-III-2",
+        "1b-III-3"
+      ],
+      "media": "./assets/zengwen-bridges.jpg",
+      "fallback": "./assets/wang-chuan.jpg",
+      "question": "把舊火車橋的遺跡留下來，最棒的原因是什麼？",
+      "scaffold": "讓以後的人還能看到以前怎麼蓋橋。",
+      "tts": {
+        "nan": "留著舊鐵道橋遺跡，有啥物重要意義？",
+        "zh": "保存舊鐵道橋遺跡的主要意義是什麼？"
+      },
+      "options": [
+        "留著當證據，讓大家知道以前交通和河流的故事",
+        "不准任何人靠近河邊",
+        "拿來當垃圾場",
+        "拆掉改蓋百貨公司"
+      ],
+      "answer": 0,
+      "explain": "留下舊橋遺跡，就像活教材一樣能看到以前的工程與河道。"
+    },
+    {
+      "id": "Q19",
+      "stage": 2,
+      "type": "tf",
+      "mode": "normal",
+      "timeSec": 20,
+      "subjects": [
+        "社會"
+      ],
+      "issues": [
+        "多元文化教育"
+      ],
+      "standards": [
+        "Cb-III-2"
+      ],
+      "media": "./assets/zengwen-bridges.jpg",
+      "fallback": "./assets/wang-chuan.jpg",
+      "question": "曾文溪第一代火車橋遺跡和第二代橋，在 2008 年被列為歷史建築，對嗎？",
+      "scaffold": "想一想：這兩座橋是不是有留下來？",
+      "tts": {
+        "nan": "曾文溪第一代佮第二代鐵橋，2008 年列做歷史建築，著無？",
+        "zh": "曾文溪第一代與第二代鐵道橋於 2008 年列為歷史建築，對嗎？"
+      },
+      "options": [
+        "對，都有留下來當作老建築",
+        "不對，三座橋全拆光了"
+      ],
+      "answer": 0,
+      "explain": "第一代橋墩和第二代橋都見證了臺南的鐵路與治水歷史。"
+    },
+    {
+      "id": "Q20",
+      "stage": 2,
+      "type": "mcq",
+      "mode": "bonus",
+      "timeSec": 25,
+      "subjects": [
+        "社會",
+        "本土語"
+      ],
+      "issues": [
+        "多元文化教育",
+        "生命教育"
+      ],
+      "standards": [
+        "2b-III-2",
+        "Cb-III-2"
+      ],
+      "media": "./assets/zengwen-bridges.jpg",
+      "fallback": "./assets/wang-chuan.jpg",
+      "question": "看到別村的廟會或老橋，哪一種態度最好？",
+      "scaffold": "先聽聽背後的故事，再尊重。",
+      "tts": {
+        "nan": "面對無仝的祭典佮古蹟，佗一種態度上好？",
+        "zh": "面對不同祭典與古蹟，哪種態度最適合？"
+      },
+      "options": [
+        "搞懂由來，尊重每個地方的回憶",
+        "只覺得自己家鄉的最好",
+        "笑別人拜拜的方式",
+        "在老牆壁上亂畫"
+      ],
+      "answer": 0,
+      "explain": "先了解別人的故事，再尊重不一樣的習慣，才算真的懂。"
+    },
+    {
+      "id": "Q21",
+      "stage": 3,
+      "type": "tf",
+      "mode": "speed",
+      "timeSec": 20,
+      "subjects": [
+        "自然",
+        "社會"
+      ],
+      "issues": [
+        "環境教育",
+        "戶外教育"
+      ],
+      "standards": [
+        "INd-II-5",
+        "Ab-II-1"
+      ],
+      "media": "./assets/pothole.gif",
+      "fallback": "./assets/meander.gif",
+      "question": "壺穴是不是水流帶著小石頭一直打轉，把河床磨出圓圓的洞？",
+      "scaffold": "想像洗衣機裡石頭滾來滾去。",
+      "tts": {
+        "nan": "壺穴是水流共塗沙旋咧磨出來的，按呢敢著？",
+        "zh": "壺穴是水流帶動砂石旋轉磨蝕形成的嗎？"
+      },
+      "options": [
+        "對，水流磨出來的",
+        "不對，是火山噴出來的"
+      ],
+      "answer": 0,
+      "explain": "水渦帶著砂石在石頭上一直磨，久了就會磨出壺穴。"
+    },
+    {
+      "id": "Q22",
+      "stage": 3,
+      "type": "tf",
+      "mode": "normal",
+      "timeSec": 20,
+      "subjects": [
+        "自然",
+        "社會"
+      ],
+      "issues": [
+        "環境教育",
+        "戶外教育"
+      ],
+      "standards": [
+        "INd-III-9",
+        "2a-III-1"
+      ],
+      "media": "./assets/meander.gif",
+      "fallback": "./assets/basin.gif",
+      "question": "河流轉彎時，外彎（凹岸）通常水跑得比較快、沖得比較用力，對嗎？",
+      "scaffold": "騎腳踏車轉彎時，人會往外甩。",
+      "tts": {
+        "nan": "曲流彎曲的所在，凹岸水流較緊、沖蝕較重，著無？",
+        "zh": "曲流凹岸通常水流較快、侵蝕較強，對嗎？"
+      },
+      "options": [
+        "對，外彎水急容易掏岸",
+        "不對，外彎都在堆沙子"
+      ],
+      "answer": 0,
+      "explain": "水流衝向凹岸時力道大，容易把岸邊沖刷掉。"
+    },
+    {
+      "id": "Q23",
+      "stage": 3,
+      "type": "tf",
+      "mode": "speed",
+      "timeSec": 20,
+      "subjects": [
+        "自然",
+        "社會"
+      ],
+      "issues": [
+        "環境教育",
+        "戶外教育"
+      ],
+      "standards": [
+        "INd-II-5",
+        "2a-III-1"
+      ],
+      "media": "./assets/meander.gif",
+      "fallback": "./assets/basin.gif",
+      "question": "河流轉彎的內彎（凸岸）因為水比較慢，沙子容易堆起來變沙洲，對嗎？",
+      "scaffold": "水慢下來就搬不動沙子了。",
+      "tts": {
+        "nan": "曲流凸岸水流較慢，塗沙較容易疊起來，著無？",
+        "zh": "曲流凸岸水流較緩，泥沙容易堆積，對嗎？"
+      },
+      "options": [
+        "對，內彎容易堆泥沙",
+        "不對，內彎沖得最兇"
+      ],
+      "answer": 0,
+      "explain": "凸岸水流比較慢，帶著的泥沙就會慢慢沉下來。"
+    },
+    {
+      "id": "Q24",
+      "stage": 3,
+      "type": "mcq",
+      "mode": "bonus",
+      "timeSec": 25,
+      "subjects": [
+        "自然",
+        "社會",
+        "本土語"
+      ],
+      "issues": [
+        "環境教育",
+        "戶外教育"
+      ],
+      "standards": [
+        "Ab-III-3",
+        "INd-II-5"
+      ],
+      "media": "./assets/terrace.gif",
+      "fallback": "./assets/basin.gif",
+      "question": "河階有「老的高、新的低」這個現象，對挑地方蓋房子有什麼幫助？",
+      "scaffold": "比比看：高處和低處哪裡比較不容易淹到？",
+      "tts": {
+        "nan": "河階「老高新低」，對起厝揣所在有啥物幫助？",
+        "zh": "河階老高新低對聚落選址有何啟示？"
+      },
+      "options": [
+        "比較高的階地通常比較不容易淹水",
+        "越靠近水面越安全",
+        "每層高度都一模一樣",
+        "只有高山才有河階"
+      ],
+      "answer": 0,
+      "explain": "高一點的階地離水面遠，淹水機率較低，但還是要看有沒有堤防。"
+    },
+    {
+      "id": "Q25",
+      "stage": 3,
+      "type": "mcq",
+      "mode": "bonus",
+      "timeSec": 25,
+      "subjects": [
+        "自然",
+        "社會",
+        "本土語"
+      ],
+      "issues": [
+        "環境教育",
+        "戶外教育"
+      ],
+      "standards": [
+        "INf-III-3",
+        "2a-III-1"
+      ],
+      "media": "./assets/levee-alert.jpg",
+      "fallback": "./assets/meander.gif",
+      "question": "河邊伸出來像箭一樣的「橫堤（水箭）」，主要是幫堤防做什麼？",
+      "scaffold": "幫水流改改方向，別直接撞堤防。",
+      "tts": {
+        "nan": "「橫堤（水箭）」佇河邊，主要是咧做啥物？",
+        "zh": "橫堤（水箭）的主要功能是什麼？"
+      },
+      "options": [
+        "減緩沖刷、把水流導開，讓局部堆沙",
+        "把整條溪水完全擋住",
+        "讓河水倒流回山上",
+        "讓天上再也不下雨"
+      ],
+      "answer": 0,
+      "explain": "橫堤可以分散水流力道，減少堤防被直接掏空。"
+    },
+    {
+      "id": "Q26",
+      "stage": 3,
+      "type": "mcq",
+      "mode": "normal",
+      "timeSec": 25,
+      "subjects": [
+        "自然"
+      ],
+      "issues": [
+        "環境教育",
+        "戶外教育"
+      ],
+      "standards": [
+        "INd-III-2",
+        "pe-III-1"
+      ],
+      "media": "./assets/meander.gif",
+      "fallback": "./assets/basin.gif",
+      "question": "做倒水實驗想看「水量大小」的差別，哪一種做法才公平？",
+      "scaffold": "只改倒多少水，其他條件都一樣。",
+      "tts": {
+        "nan": "做水流實驗欲比「水大細」，按怎做才公平？",
+        "zh": "做流水實驗比較水量大小時，如何控制變因？"
+      },
+      "options": [
+        "坡度和沙子都一樣，只改倒水多寡",
+        "坡度、沙子、水量一起改",
+        "每次換不同水槽和土",
+        "不記下來，全靠猜的"
+      ],
+      "answer": 0,
+      "explain": "實驗一次只改一個條件，才知道到底是誰造成的。"
+    },
+    {
+      "id": "Q27",
+      "stage": 3,
+      "type": "mcq",
+      "mode": "speed",
+      "timeSec": 20,
+      "subjects": [
+        "自然"
+      ],
+      "issues": [
+        "環境教育"
+      ],
+      "standards": [
+        "INd-III-9",
+        "INc-III-6"
+      ],
+      "media": "./assets/meander.gif",
+      "fallback": "./assets/basin.gif",
+      "question": "從曾文溪上游走到下游，河床斜度和石頭大小通常會怎麼變？",
+      "scaffold": "越往下走越平，大石頭早就滾不動了。",
+      "tts": {
+        "nan": "對頂流走到下流，河床斜度佮石頭大細會按怎變？",
+        "zh": "從上游往下游，坡度與礫石粒徑如何變化？"
+      },
+      "options": [
+        "變平緩，石頭也大多變小",
+        "變陡峭，石頭變超大",
+        "完全沒有變",
+        "只有上游才有沙子"
+      ],
+      "answer": 0,
+      "explain": "下游比較平、水流也穩，大石頭多留在上游或中游。"
+    },
+    {
+      "id": "Q28",
+      "stage": 3,
+      "type": "tf",
+      "mode": "speed",
+      "timeSec": 20,
+      "subjects": [
+        "自然"
+      ],
+      "issues": [
+        "環境教育",
+        "生命教育"
+      ],
+      "standards": [
+        "INd-III-13",
+        "INc-III-5"
+      ],
+      "media": "./assets/levee-alert.jpg",
+      "fallback": "./assets/levee-overflow.gif",
+      "question": "溪水暴漲、跑得超快時，撞擊河床和堤防的力量會變大，對嗎？",
+      "scaffold": "水又多又急，推力一定更強。",
+      "tts": {
+        "nan": "溪水暴漲、流甲誠緊，對河床佮堤防的衝擊會變大，著無？",
+        "zh": "溪水暴漲流速增加時，對河床與堤防的衝擊會增強嗎？"
+      },
+      "options": [
+        "對，沖刷和淹水風險都變高",
+        "不對，水越多越溫柔"
+      ],
+      "answer": 0,
+      "explain": "豪雨讓水量和流速都衝高，堤防承受的壓力也變大。"
+    },
+    {
+      "id": "Q29",
+      "stage": 3,
+      "type": "mcq",
+      "mode": "normal",
+      "timeSec": 25,
+      "subjects": [
+        "社會",
+        "自然"
+      ],
+      "issues": [
+        "戶外教育",
+        "生命教育"
+      ],
+      "standards": [
+        "2a-III-1",
+        "1b-III-3"
+      ],
+      "media": "./assets/meander.gif",
+      "fallback": "./assets/basin.gif",
+      "question": "去河邊校外教學時，第一件一定要做好的事是什麼？",
+      "scaffold": "安全第一，別靠近危險的地方。",
+      "tts": {
+        "nan": "去河邊踏查，第一要緊的是啥物？",
+        "zh": "戶外踏查河岸時，最優先的原則是什麼？"
+      },
+      "options": [
+        "顧好水邊和車子安全，再對照河彎地形",
+        "跑到河中間拍照",
+        "爬上陡峭護岸比誰高",
+        "自己偷跑離開隊伍"
+      ],
+      "answer": 0,
+      "explain": "出門觀察先顧安全，跟著老師和隊伍一起看地形。"
+    },
+    {
+      "id": "Q30",
+      "stage": 3,
+      "type": "mcq",
+      "mode": "bonus",
+      "timeSec": 25,
+      "subjects": [
+        "自然",
+        "社會"
+      ],
+      "issues": [
+        "環境教育"
+      ],
+      "standards": [
+        "INg-III-4",
+        "Ab-III-3"
+      ],
+      "media": "./assets/levee-alert.jpg",
+      "fallback": "./assets/levee-breach.gif",
+      "question": "暴雨越來越強，如果只一直把堤防蓋高，可能會遇到什麼麻煩？",
+      "scaffold": "外面擋住了，裡面的水排得出去嗎？",
+      "tts": {
+        "nan": "若干焦一直起懸堤防，可能會拄著啥物問題？",
+        "zh": "單靠加高堤防可能遇到什麼限制？"
+      },
+      "options": [
+        "裡面水排不出、花錢多，還是可能淹水",
+        "從此再也不會淹水",
+        "堤防會自己長高",
+        "河水會自己蒸發光"
+      ],
+      "answer": 0,
+      "explain": "防洪不能只靠高牆，還要搭配存水、排水和撤離路線。"
+    },
+    {
+      "id": "Q31",
+      "stage": 4,
+      "type": "mcq",
+      "mode": "speed",
+      "timeSec": 25,
+      "subjects": [
+        "自然",
+        "社會"
+      ],
+      "issues": [
+        "環境教育",
+        "海洋教育",
+        "戶外教育"
+      ],
+      "standards": [
+        "INg-III-3",
+        "2a-III-2"
+      ],
+      "media": "./assets/black-faced-spoonbill.jpg",
+      "fallback": "./assets/basin.gif",
+      "question": "曾文溪口濕地像「海綿」，最厲害的兩個本事是什麼？",
+      "scaffold": "能吸住多餘的水，也能把髒東西沉下來。",
+      "tts": {
+        "nan": "曾文溪口濕地親像「海綿」，伊上重要的兩項功能是啥物？",
+        "zh": "曾文溪口濕地像海綿，主要包含哪兩項功能？"
+      },
+      "options": [
+        "幫溪水存起來、順便過濾髒東西",
+        "發電和挖石油",
+        "做塑膠袋和水泥",
+        "把候鳥通通趕走"
+      ],
+      "answer": 0,
+      "explain": "濕地可以擋住大水衝擊，也能讓泥沙沉澱、幫水質變乾淨。"
+    },
+    {
+      "id": "Q32",
+      "stage": 4,
+      "type": "mcq",
+      "mode": "normal",
+      "timeSec": 25,
+      "subjects": [
+        "自然"
+      ],
+      "issues": [
+        "海洋教育",
+        "生命教育",
+        "戶外教育"
+      ],
+      "standards": [
+        "INb-III-6",
+        "INe-III-11"
+      ],
+      "media": "./assets/black-faced-spoonbill.jpg",
+      "fallback": "./assets/basin.gif",
+      "question": "黑面琵鷺扁扁像湯匙的嘴巴，主要是拿來怎麼找吃的？",
+      "scaffold": "台語叫「喇杯」，在水裡左右掃。",
+      "tts": {
+        "nan": "黑面琵鷺扁扁親像湯匙的喙，是按怎揣食？",
+        "zh": "黑面琵鷺湯匙狀嘴喙與哪種覓食方式有關？"
+      },
+      "options": [
+        "在淺水裡左右掃動，找小魚小蝦",
+        "在樹幹上啄蟲",
+        "潛到深海追鯨魚",
+        "啃硬梆梆的樹皮"
+      ],
+      "answer": 0,
+      "explain": "黑面琵鷺靠嘴尖感覺，在淺灘左右掃動抓小魚蝦。"
+    },
+    {
+      "id": "Q33",
+      "stage": 4,
+      "type": "mcq",
+      "mode": "bonus",
+      "timeSec": 25,
+      "subjects": [
+        "自然",
+        "社會"
+      ],
+      "issues": [
+        "環境教育",
+        "海洋教育",
+        "生命教育"
+      ],
+      "standards": [
+        "INc-III-8",
+        "INe-III-13"
+      ],
+      "media": "./assets/black-faced-spoonbill.jpg",
+      "fallback": "./assets/basin.gif",
+      "question": "大家常說黑面琵鷺是「保護傘物種」，是什麼意思？",
+      "scaffold": "撐開一把傘，底下的生物也一起被遮到。",
+      "tts": {
+        "nan": "黑面琵鷺叫做「保護傘物種」，意思是啥物？",
+        "zh": "黑面琵鷺被視為保護傘物種的意思是什麼？"
+      },
+      "options": [
+        "顧好牠的家，整片濕地的動植物也會一起受保護",
+        "牠會幫別的鳥撐傘擋雨",
+        "牠是地球上唯一的鳥",
+        "只要顧牠，水髒也沒關係"
+      ],
+      "answer": 0,
+      "explain": "黑面琵鷺需要乾淨的濕地，守住牠就能一起守住很多生物。"
+    },
+    {
+      "id": "Q34",
+      "stage": 4,
+      "type": "mcq",
+      "mode": "normal",
+      "timeSec": 25,
+      "subjects": [
+        "自然",
+        "社會",
+        "本土語"
+      ],
+      "issues": [
+        "環境教育",
+        "海洋教育",
+        "生命教育"
+      ],
+      "standards": [
+        "INc-III-9",
+        "2a-III-2"
+      ],
+      "media": "./assets/black-faced-spoonbill.jpg",
+      "fallback": "./assets/basin.gif",
+      "question": "把「天然濕地」和「傳統魚塭」比一比，哪一句說得最完整？",
+      "scaffold": "都能留水，但養殖方式和生活功能不一樣。",
+      "tts": {
+        "nan": "天然濕地佮傳統魚塭比起來，佗一句較周全？",
+        "zh": "比較天然濕地與傳統魚塭，哪句較周全？"
+      },
+      "options": [
+        "都能存水和留住生物，但照顧方式與討生活角色不同",
+        "魚塭對大自然完全沒用",
+        "天然濕地不能有任何人靠近",
+        "裡面的生物完全一模一樣"
+      ],
+      "answer": 0,
+      "explain": "友善養殖的魚塭也能幫候鳥找吃的，兼顧漁民生活和生態。"
+    },
+    {
+      "id": "Q35",
+      "stage": 4,
+      "type": "mcq",
+      "mode": "speed",
+      "timeSec": 25,
+      "subjects": [
+        "自然"
+      ],
+      "issues": [
+        "環境教育",
+        "海洋教育",
+        "戶外教育"
+      ],
+      "standards": [
+        "INb-III-7",
+        "INd-II-5"
+      ],
+      "media": "./assets/black-faced-spoonbill.jpg",
+      "fallback": "./assets/basin.gif",
+      "question": "海邊沙丘種馬鞍藤這種草，最能幫海邊做什麼？",
+      "scaffold": "根像網子一樣抓緊沙子。",
+      "tts": {
+        "nan": "海邊沙丘種馬鞍藤，對海岸有啥物幫助？",
+        "zh": "海岸沙丘種植馬鞍藤有何幫助？"
+      },
+      "options": [
+        "抓緊沙子，擋風也減緩海浪沖刷",
+        "讓海水更容易倒灌",
+        "讓沙灘全部不見",
+        "擋住太陽照海面"
+      ],
+      "answer": 0,
+      "explain": "馬鞍藤的根能穩住沙丘，減少風吹沙和海浪掏刷。"
+    },
+    {
+      "id": "Q36",
+      "stage": 4,
+      "type": "mcq",
+      "mode": "normal",
+      "timeSec": 25,
+      "subjects": [
+        "自然",
+        "社會"
+      ],
+      "issues": [
+        "環境教育",
+        "海洋教育"
+      ],
+      "standards": [
+        "INg-III-1",
+        "1c-III-1"
+      ],
+      "media": "./assets/black-faced-spoonbill.jpg",
+      "fallback": "./assets/basin.gif",
+      "question": "海邊只排消波塊、不管沙子怎麼跑，可能會發生什麼事？",
+      "scaffold": "這邊擋住了，隔壁海灘可能會少沙。",
+      "tts": {
+        "nan": "海岸若干焦排消波塊、無顧輸沙，可能會按怎？",
+        "zh": "海岸只依賴消波塊而忽略輸沙，可能有何副作用？"
+      },
+      "options": [
+        "風景變單調、不好親水，還可能害隔壁岸邊被沖走",
+        "沙灘會自己變寬十倍",
+        "海水會變成淡水",
+        "以後完全不用修"
+      ],
+      "answer": 0,
+      "explain": "護岸不能只看眼前一塊，也要顧到沙子流動和海岸風景。"
+    },
+    {
+      "id": "Q37",
+      "stage": 4,
+      "type": "mcq",
+      "mode": "normal",
+      "timeSec": 25,
+      "subjects": [
+        "社會",
+        "自然"
+      ],
+      "issues": [
+        "海洋教育",
+        "戶外教育"
+      ],
+      "standards": [
+        "2a-III-2",
+        "INg-III-3"
+      ],
+      "media": "./assets/black-faced-spoonbill.jpg",
+      "fallback": "./assets/basin.gif",
+      "question": "曾文溪口濕地有沙洲、潟湖和泥灘，它主要在哪裡？",
+      "scaffold": "溪水流進大海的交界處。",
+      "tts": {
+        "nan": "曾文溪口濕地佇佗位？",
+        "zh": "曾文溪口濕地主要位於哪裡？"
+      },
+      "options": [
+        "曾文溪出海口跟海邊交界的地方",
+        "阿里山最高的地方",
+        "中央山脈山頂",
+        "水庫最底下"
+      ],
+      "answer": 0,
+      "explain": "河口濕地剛好在淡水和海水交會處，是很多生物的家。"
+    },
+    {
+      "id": "Q38",
+      "stage": 4,
+      "type": "mcq",
+      "mode": "bonus",
+      "timeSec": 25,
+      "subjects": [
+        "社會"
+      ],
+      "issues": [
+        "環境教育",
+        "海洋教育",
+        "生命教育"
+      ],
+      "standards": [
+        "1c-III-1",
+        "Dc-III-1"
+      ],
+      "media": "./assets/black-faced-spoonbill.jpg",
+      "fallback": "./assets/basin.gif",
+      "question": "大家在討論海邊要開發還是要保育、意見打架時，怎麼做最好？",
+      "scaffold": "拿出資料、聽大家說，再找更好的方法。",
+      "tts": {
+        "nan": "討論河口開發佮保育，佗一種做法上適當？",
+        "zh": "討論河口開發與保育衝突時，最適合的做法是？"
+      },
+      "options": [
+        "攤開資料、聽漁民和保育團體說，再挑折衷方案",
+        "只聽其中一派就決定",
+        "傳謠言罵反對的人",
+        "乾脆不要討論"
+      ],
+      "answer": 0,
+      "explain": "遇到意見不同時，看證據、好好溝通，才能找到長遠的做法。"
+    },
+    {
+      "id": "Q39",
+      "stage": 4,
+      "type": "tf",
+      "mode": "speed",
+      "timeSec": 20,
+      "subjects": [
+        "自然",
+        "本土語"
+      ],
+      "issues": [
+        "環境教育",
+        "海洋教育",
+        "生命教育"
+      ],
+      "standards": [
+        "INg-III-7",
+        "INd-III-12"
+      ],
+      "media": "./assets/black-faced-spoonbill.jpg",
+      "fallback": "./assets/basin.gif",
+      "question": "平常省水、少碳排、不亂丟垃圾，對河口和海洋有幫助，對嗎？",
+      "scaffold": "路上丟的垃圾，下雨可能會被沖進水溝再流到海裡。",
+      "tts": {
+        "nan": "平時省水、減碳、毋通亂擲垃圾，對河口佮海有幫助，著無？",
+        "zh": "日常節水、減碳與不亂丟垃圾對流域與海洋有幫助嗎？"
+      },
+      "options": [
+        "對，我們的小動作會慢慢影響整條河和大海",
+        "不對，海邊跟陸地完全沒關係"
+      ],
+      "answer": 0,
+      "explain": "整條河通到大海，平常少垃圾、省一點水，就是在幫濕地。"
+    },
+    {
+      "id": "Q40",
+      "stage": 4,
+      "type": "mcq",
+      "mode": "bonus",
+      "timeSec": 25,
+      "subjects": [
+        "社會",
+        "自然",
+        "本土語"
+      ],
+      "issues": [
+        "環境教育",
+        "海洋教育",
+        "生命教育",
+        "戶外教育",
+        "多元文化教育"
+      ],
+      "standards": [
+        "Ab-III-3",
+        "INd-III-9",
+        "2a-III-2"
+      ],
+      "media": "./assets/black-faced-spoonbill.jpg",
+      "fallback": "./assets/basin.gif",
+      "question": "走完曾文溪的故事、火車橋、河彎和濕地，哪一句最能當作結尾？",
+      "scaffold": "從山到海是一整條線。",
+      "tts": {
+        "nan": "行完曾文溪，佗一句上能總結咱學到的？",
+        "zh": "走完曾文溪，哪一句最能統整流域特性？"
+      },
+      "options": [
+        "山和水連在一起，安全、故事和生態都要一起顧",
+        "每一段都沒關係，分開看就好",
+        "只要蓋超高圍牆就沒事了",
+        "老故事只寫在課本裡，跟我們無關"
+      ],
+      "answer": 0,
+      "explain": "曾文溪把信仰、交通、地形和濕地串在一起，要一起守護。"
+    }
   ]
 }
