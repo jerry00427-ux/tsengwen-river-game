@@ -197,6 +197,7 @@
     <button type="button" class="pill-btn" onclick="openStoryModal('story', 0, false)">🎬 繪本故事</button>
     <button type="button" class="pill-btn" onclick="openCheatModal()">📖 地形小抄</button>
     <button type="button" class="pill-btn" id="ttsBackupBtn" onclick="toggleTtsBackup()">🗣️ 台語備援：關</button>
+    <button type="button" class="pill-btn warn" id="missingAssetBtn" style="display:none;" onclick="showMissingAssetsToast()">⚠️ 缺檔 0</button>
     <button type="button" class="pill-btn sun" onclick="openScoreModal()">🏆 積分榜</button>
     <button type="button" class="pill-btn warn" onclick="openTeacherModal()">⚙️ 教師控制台</button>
     <button type="button" class="pill-btn active-bgm" id="bgmBtn" onclick="toggleBgm()">🎵 雙軌小品 開</button>
@@ -265,7 +266,7 @@
           <div class="zoom-badge">🔍 點圖放大</div>
         </div>
         <div class="levee-banner" id="leveeBanner">
-          <img class="levee-banner-bg" id="leveeBannerImg" src="./assets/levee-alert.gif" alt="防線狀態圖" />
+          <img class="levee-banner-bg" id="leveeBannerImg" src="./assets/levee-alert.jpg" alt="防線狀態圖" />
           <div class="levee-banner-scrim">
             <div class="levee-info">
               <div class="levee-stat" id="leveeStatText">🛡️ 沙包防線：50%｜連擊：0</div>
@@ -466,7 +467,7 @@ const STAGE_GIF = {
   4: assetUrl("./assets/basin.gif")
 };
 const LEVEE_SAFE_IMG = assetUrl("./assets/levee-safe.jpg");
-const LEVEE_ALERT_IMG = assetUrl("./assets/levee-alert.gif");
+const LEVEE_ALERT_IMG = assetUrl("./assets/levee-alert.jpg");
 const LEVEE_ALERT_JPG = assetUrl("./assets/levee-alert.jpg");
 const LEVEE_OVERFLOW_IMG = assetUrl("./assets/levee-overflow.gif");
 const LEVEE_BREACH_IMG = assetUrl("./assets/levee-breach.gif");
@@ -492,8 +493,8 @@ const STORY_CUTS = [
   {
     stage: 1,
     title: "第 1 幕・拜溪墘約定",
-    src: assetUrl("./assets/story-cast-band.jpg"),
-    fallback: CULTURE_IMG.baiXiQian,
+    src: CULTURE_IMG.baiXiQian,
+    fallback: CULTURE_IMG.guardianLandmarks,
     audio: "./assets/audio/intro-0.mp3",
     line: "先民面向曾文溪祭拜，祈求水流順暢、人船平安。",
     text: "第 1 幕｜拜溪墘約定（1938 築堤）：貓頭鷹翻老地圖、蛙鏡精靈盯水位。防線 50% 起算，答對 +8%、答錯 -20%、超時 -10%。"
@@ -501,8 +502,8 @@ const STORY_CUTS = [
   {
     stage: 2,
     title: "第 2 幕・王船庇護與鐵橋接力",
-    src: assetUrl("./assets/story-wang-chuan-ark.jpg"),
-    fallback: CULTURE_IMG.wangChuan,
+    src: CULTURE_IMG.wangChuan,
+    fallback: CULTURE_IMG.zengwenBridges,
     audio: "./assets/audio/intro-1.mp3",
     line: "航行黑水溝與迎王送煞，凝聚聚落互助的記憶。",
     text: "第 2 幕｜王船庇護與鐵橋接力：王船帆與鼓聲穩住渡河隊形，交棒三代鐵道橋；搶答採老師拍板，HUD 亮「⚡搶答權」。"
@@ -574,15 +575,33 @@ function setPause(reason, on) {
   if (!answered) $("timerState").textContent = isTimerPaused() ? "⏸️ 已暫停" : "倒數中";
 }
 
+const missingAssets = new Set();
+
+function recordMissingAsset(url) {
+  if (!url || url.startsWith("data:")) return;
+  missingAssets.add(url.split("?")[0]);
+  const btn = $("missingAssetBtn");
+  if (btn) {
+    btn.style.display = "inline-block";
+    btn.textContent = `⚠️ 缺檔 ${missingAssets.size}`;
+  }
+}
+function showMissingAssetsToast() {
+  if (!missingAssets.size) return;
+  showToast(`缺檔清單：${Array.from(missingAssets).slice(0, 6).join("、")}`);
+}
+
 function setImgWithChain(imgEl, candidates) {
   if (!imgEl) return;
-  const cleanList = candidates.filter(Boolean);
-  const queue = [...cleanList, FALLBACK_SVG];
+  const queue = [...candidates.filter(Boolean), FALLBACK_SVG];
   let idx = 0;
   function next() {
     if (idx >= queue.length) return;
     const url = queue[idx++];
-    imgEl.onerror = next;
+    imgEl.onerror = () => {
+      recordMissingAsset(url);
+      next();
+    };
     imgEl.src = url;
   }
   next();
@@ -632,8 +651,22 @@ function toggleSound() {
   $("soundBtn").textContent = soundOn ? "🔊 音效" : "🔇 靜音";
 }
 
+function loadTtsConfig() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CONFIG.storageKey + "_tts") || "null");
+    if (raw && typeof raw === "object") CONFIG.tts = { ...CONFIG.tts, ...raw };
+  } catch (_) {}
+  if ($("ttsBackupBtn")) {
+    $("ttsBackupBtn").textContent = `🗣️ 台語備援：${CONFIG.tts.enabled ? "開" : "關"}`;
+    $("ttsBackupBtn").classList.toggle("active-bgm", CONFIG.tts.enabled);
+  }
+}
+function saveTtsConfig() {
+  try { localStorage.setItem(CONFIG.storageKey + "_tts", JSON.stringify(CONFIG.tts)); } catch (_) {}
+}
 function toggleTtsBackup() {
   CONFIG.tts.enabled = !CONFIG.tts.enabled;
+  saveTtsConfig();
   $("ttsBackupBtn").textContent = `🗣️ 台語備援：${CONFIG.tts.enabled ? "開" : "關"}`;
   $("ttsBackupBtn").classList.toggle("active-bgm", CONFIG.tts.enabled);
 }
@@ -762,7 +795,16 @@ function validateBank(list) {
   if (blocked) showToast(msg);
 }
 
+function resetSprintFilterIfFullBank(url) {
+  if (url && url.includes("bank-40-5上.json")) {
+    sprintIds = null;
+    playMode = "full";
+    if ($("modeSelect")) $("modeSelect").value = "full";
+    if ($("elasticModeChk")) $("elasticModeChk").checked = false;
+  }
+}
 async function loadBank(url) {
+  resetSprintFilterIfFullBank(url);
   try {
     const r = await fetch(url, { cache: "no-store" });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -1358,6 +1400,7 @@ $("jsonFileInput").onchange = async (e) => {
 };
 
 initSeats();
+loadTtsConfig();
 shuffleGroups();
 loadBank("./questions/bank-40-5上.json");
 updateLeveeBanner();
