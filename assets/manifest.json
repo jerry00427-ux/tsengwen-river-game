@@ -16,6 +16,13 @@
     "Q38": "./assets/coastal-consensus.jpg",
     "Q40": "./assets/story-cast-band.jpg"
   },
+  "rolePortraits": {
+    "hydro": "./assets/role-hydro.png",
+    "history": "./assets/role-history.png",
+    "cmd": "./assets/role-cmd.png",
+    "log": "./assets/role-log.png",
+    "eco": "./assets/role-eco.png"
+  },
   "storyCuts": [
     {
       "src": "./assets/bai-xi-qian.jpg",
@@ -26,7 +33,7 @@
       "fallback": "./assets/zengwen-bridges.jpg"
     },
     {
-      "src": "./assets/levee-alert.jpg",
+      "src": "./assets/levee-alert.gif",
       "fallback": "./assets/levee-overflow.gif"
     },
     {
